@@ -107,6 +107,8 @@ Hypothesis-ийн нэмсэн тогтмол decision/field хил шалгал
 
 ## Нэгдсэн харьцуулалт
 
+Coverage-ийн утгуудыг тухайн аргын `results/cov-*.json` файлын `percent_statements_covered` болон `percent_branches_covered` талбараас авсан. Өмнөх README хүснэгтийн Hypothesis 84.6%/80.0% нь тухайн үеийн JSON-той таарахгүй, JSON 97.4%/96.7% гэж зааж байсан тул залруулсан. Энэ аудитад нэмсэн explicit field/decision boundaries-ийн дараах одоогийн JSON coverage 100.0%/100.0% болсон.
+
 | Арга | Line % | Branch % | Нуугдсан алдааг олсон уу? |
 |---|---:|---:|---|
 | Pynguin | 97.4 | 96.7 | Үгүй |
