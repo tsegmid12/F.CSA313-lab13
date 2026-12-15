@@ -53,10 +53,12 @@ Coverage JSON дахь statement coverage (`percent_statements_covered`) бол�
 
 ## Нэгдсэн харьцуулалт
 
+Coverage-ийн утгуудыг тухайн аргын results/cov-*.json файлын percent_statements_covered болон percent_branches_covered талбараас авсан. Hypothesis-ийн одоогийн JSON үр дүн 97.4% statement, 96.7% branch байна; өмнөх хүснэгтэд байсан 84.6% / 80.0% нь энэ JSON-той таарахгүй байсан тул засав.
+
 | Арга | Statement % | Branch % | Нуугдсан алдааг олсон уу? |
 |---|---:|---:|---|
 | Pynguin | 97.4 | 96.7 | Үгүй |
-| Hypothesis | 84.6 | 80.0 | Тийм |
+| Hypothesis | 97.4 | 96.7 | Тийм |
 | AI 1 (Copilot SDK boundary-first) | 89.7 | 86.7 | Тийм |
 | AI 2 (хэрэгслийн бүртгэл зөрүүтэй) | 94.9 | 93.3 | Тийм |
 
