@@ -4,7 +4,7 @@
 
 **Оюутны код:** B232270107
 
-**Python:** 
+**Python:**
 
 ```text
 Python 3.12.10
@@ -18,6 +18,25 @@ mutmut==3.10.0
 pynguin==0.48.0
 pytest==8.4.2
 pytest-cov==7.1.0
+```
+
+## Шинэ clone дээр ажиллуулах
+
+Ubuntu/Linux/macOS:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2
+```
+
+Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2
 ```
 
 ## Хэсэг A: Pynguin
@@ -49,39 +68,38 @@ E Failed: DID NOT RAISE <class 'ValueError'>
 Энэ жишээг `@example(att=10.0, lab=41.0, quiz1=10.0, quiz2=10.0, exam=30.0)` болгон тогтоож, хоёр тестийг `@pytest.mark.xfail(strict=True, reason=...)` тэмдэглэсэн.
 strict=True нь bug засагдвал XPASS болж suite улаан болгоно.
 
-## Хэсэг C: Хоёр AI туслах
+## Хэсэг C: Copilot тестийн багцууд
 
-AI 1 нь Copilot SDK-д суурилсан boundary-first prompt-оор, AI 2 нь ижил орчинд coverage/decision-table prompt-оор хоёр өөр багц үүсгэсэн.
-Сөрөг тестүүдийг спецификацитай тулгаж, code bug-ийг устгаагүй бөгөөд bug-detection тестүүдийг xfail(strict=True) болоод хадгалсан.
+`tests_ai1/` ба `tests_ai2/` багцуудыг энэ Copilot SDK ассистант үүсгэсэн; хадгалсан баримтаас тусдаа хоёр invocation байсан нь нотлогдохгүй бөгөөд эдгээр нь хоёр өөр AI хэрэгсэл биш.
+Хэрэгслийн нэр нь GitHub Copilot in VS Code (Copilot SDK), OpenAI Python SDK; [ai1.md](prompts/ai1.md) болон [ai2.md](prompts/ai2.md) нь сэргээн тэмдэглэсэн prompt болохоос баталгаажсан эх transcript биш, харин тестийн файлууд болон pytest гаралт хадгалагдсан бөгөөд raw assistant response алга.
 
-| Тест | Алдааны мөр | Аль нь буруу | Үйлдэл |
+
+| Асуудлын төрөл | Нотолгоо | Аль нь буруу | Шалгалт ба засвар |
 |---|---|---|---|
-| AI1 lab 41/50 | `calc.py:41 lab > 50` | Код | Устгаагүй; xfail |
-| AI2 lab 41/50 | `calc.py:41 lab > 50` | Код | Устгаагүй; xfail |
+| Кодын бодит алдаа | `tests_ai1/test_boundary_contracts.py::test_total_score_lab_boundary` болон `tests_ai2/test_spec_and_missing_branches.py::test_total_score_all_field_boundaries` дээр lab=41,50 | Код: docstring-ийн спекийн дээд хязгаар 40 боловч `calc.py` нь 50-аас ихийг л хориглодог | Спек ба implementation-ийг тулгаж, хоёр кейсийг хадгалан `xfail(strict=True)`-ээр тэмдэглэсэн |
+| AI-ийн буруу assertion/таамаг | Хадгалсан AI1/AI2 тест ба үр дүнгээс спекийг зөрчсөн assertion олдсонгүй | Батлагдсан AI алдаа алга | Бүх үзүүлсэн expected value болон алдааны нөхцөлийг docstring-тэй тулгахад нийцсэн; raw response хадгалагдаагүй тул байхгүй алдааг таамаглаагүй |
 
-AI1-ийн coverage өмнө нь 38.5% line, 23.3% branch байсан; дарсны дараах 89.7% line, 86.7% branch болсон.
-AI2-ийн coverage өмнө нь 84.6% line, 83.3% branch байсан; iteration-ийн дараа 92.3% line, 90.0% branch болсон.
+AI1-ийн coverage өмнө нь 38.5% line, 23.3% branch байсан; iteration-ийн дараа JSON-оор 89.7% line, 86.7% branch болсон.
+AI2-ийн coverage өмнө нь 84.6% line, 83.3% branch байсан; iteration-ийн дараа JSON-оор 94.9% line, 93.3% branch болсон.
+AI-ийн буруу тест олдвол бодитоор харуулахад exact prompt, тухайн AI-ийн raw response, зөрсөн тестийн улаан гаралт шаардлагатай; одоогийн хадгалсан нотолгоонд ийм тохиолдол байхгүй.
 
 ## Нэгдсэн харьцуулалт
 
 | Арга | Line % | Branch % | Нуугдсан алдааг олсон уу? |
 |---|---:|---:|---|
 | Pynguin | 97.4 | 96.7 | Үгүй |
-| Hypothesis | 84.6 | 80.0 | Тийм |
-| AI 1 (Copilot SDK boundary-first) | 89.7 | 86.7 | Тийм |
-| AI 2 (Copilot SDK coverage/decision-table) | 92.3 | 90.0 | Тийм |
+| Hypothesis | 97.4 | 96.7 | Тийм |
+| Copilot suite A (boundary-focused tests) | 89.7 | 86.7 | Тийм |
+| Copilot suite B (coverage/decision-table tests; same assistant) | 94.9 | 93.3 | Тийм |
 
 ## Дүгнэлт
 
-Pynguin нь regression regression assertion болон өндөр line/branch хамралтаар кодын олон урсгалыг хурдан гаргахад сайн.
-Hypothesis нь өргөн, олон талбарт property ашигласнаар хамгийн тодорхой `lab=41.0` сөрөг жишээг shrinking-ээр олсон.
-AI туслахууд нь спецификацитай харьцуулсан boundary/decision table тест бичиж, алдааг кодын өөрчлөлтөөс өмнө хурдан тусгана.
-AI1 өмнө/дараа 38.5%/89.7% line хамралтаар өргөн first-pass хэлбэртэй давталтын ашигтай өсөлтийг харуулсан.
-AI2 өмнө/дараа 84.6%/92.3% line хамралтаар өмнө нь дутуу мөрүүдээ зорилтот тестээр нөхсөн.
-Ихэнх AI хүлээлт нь spec-ийн дагуу үнэн байсан; code нь lab 41-50-г зөвшөөрч байгаа нь бодит боломжит алдаа.
-Хамралт өндөр нь алдаа олсон гэсэн нотолгоо биш: Pynguin-ийн 97.4% line/96.7% branch ч hidden bug-ын лаб хангагддаг оролтыг бүрэн автоматаар баталгаажуулахгүй.
-Лекц 9/11-ийн coverage ба mutation thinking-тэй холбож үзэхэд, line/branch өндөр бол branch mutation-ыг амьд үлдээх эрсдлийг бууруулж чадна.
-GPA, scholarship зэрэг ангиллын хийсвэр зан төлөвийг AI ба property test нар сайн барина.
-Pynguin нь олон урсгалтай legacy module-д smoke/regression багц үүсгэхэд ашигтай.
-Hypothesis нь төслийн бүх оролтын спектрийг алдааны гэрээ эсвэл property-ээр баталгаажуулах жижиг core-д тохиромжтой.
-AI туслахууд нь code review, missing branches болон domain boundary-г хурдан санал болгох нөхцөлд нэмэлт давуу талтай.
+1. Pynguin 27 тест үүсгэж, 26-г амжилттай ажиллуулан нэгийг xfail болгосон бөгөөд 97.4% line, 96.7% branch coverage авсан ч lab-ийн нууц алдааг илрүүлээгүй.
+2. Pynguin-ийн өндөр coverage нь олон кодын урсгал ажилласныг харуулдаг боловч хүлээгдэж буй зан төлөв зөв эсэхийг өөрөө баталдаггүй.
+3. Hypothesis өргөн оролтын мужийг шалгаж, `lab=41.0` гэсэн хамгийн жижиг сөрөг жишээг олсон нь спекийн 40 онооны дээд хязгаарыг код зөрчсөнийг харуулсан.
+4. Энэ lab хязгаарын алдааг Hypothesis болон Copilot-ийн хоёр тестийн багц барьсан бөгөөд засварын өмнөх шалгалтыг `xfail(strict=True)`-ээр хадгалсан.
+5. AI1 ба AI2 багц нь нэг Copilot ассистантын бүтээл бөгөөд тусдаа invocation эсвэл хоёр дахь хэрэгсэл байсан гэх нотолгоо хадгалагдаагүй.
+6. Copilot suite A-ийн coverage өмнө ба дараа 38.5%/89.7% line, 23.3%/86.7% branch байсан бол suite B-ийнх 84.6%/94.9% line, 83.3%/93.3% branch байв.
+7. Хадгалсан AI тестүүдээс спекийг зөрчсөн assertion нотлогдоогүй бөгөөд буруу AI таамгийг батлахад raw response ба түүнийг няцаах улаан тестийн гаралт шаардлагатай.
+8. Эдгээр үр дүнгээс coverage нь кодын хамрагдлыг, харин Hypothesis болон спекийн дагуух assertions нь алдааны нөхцөл олдох эсэхийг тус тус хэмждэг нь харагдана.
+9. Иймээс Pynguin-ийг regression эхлэл үүсгэхэд, Hypothesis-ийг оролтын шинж чанар ба хил шалгахад, AI тестүүдийг хүний нягталгааны нэмэлт саналд ашиглах нь зохистой бөгөөд өөр AI хэрэгслийн туршилт одоо ч дутуу байна.

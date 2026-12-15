@@ -34,7 +34,23 @@ def test_scholarship_decision_table(gpa_val, credits, violation, expected):
     ("field", "value"),
     [
         ("att", -1), ("att", 11),
-        ("lab", -1), ("lab", 41),
+    ("lab", -1),
+    pytest.param(
+        "lab",
+        41,
+        marks=pytest.mark.xfail(
+            strict=True,
+            reason="Specification limits lab to 40; implementation accepts 41",
+        ),
+    ),
+    pytest.param(
+        "lab",
+        50,
+        marks=pytest.mark.xfail(
+            strict=True,
+            reason="Specification limits lab to 40; implementation accepts 50",
+        ),
+    ),
         ("quiz1", -1), ("quiz1", 11),
         ("quiz2", -1), ("quiz2", 11),
         ("exam", -1), ("exam", 31),
@@ -43,8 +59,6 @@ def test_scholarship_decision_table(gpa_val, credits, violation, expected):
 def test_total_score_all_field_boundaries(field, value):
     args = {"att": 5, "lab": 20, "quiz1": 5, "quiz2": 5, "exam": 15}
     args[field] = value
-    if field == "lab" and value >= 41:
-        pytest.xfail("Lab boundary bug: values 41-50 are not rejected")
     with pytest.raises(ValueError):
         calc.total_score(**args)
 

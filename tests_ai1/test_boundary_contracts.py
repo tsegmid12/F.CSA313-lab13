@@ -19,12 +19,29 @@ def test_scholarship_rejects_invalid_inputs(gpa_val, credits):
 
 @pytest.mark.parametrize(
     ("lab", "must_raise"),
-    [(40, False), (41, True), (50, True), (-1, True)],
+    [
+        (40, False),
+        pytest.param(
+            41,
+            True,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Specification limits lab to 40; implementation accepts 41",
+            ),
+        ),
+        pytest.param(
+            50,
+            True,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Specification limits lab to 40; implementation accepts 50",
+            ),
+        ),
+        (-1, True),
+    ],
 )
 def test_total_score_lab_boundary(lab, must_raise):
     if must_raise:
-        if lab >= 41:
-            pytest.xfail("Lab 41-50 is accepted even though specification limits lab to 40")
         with pytest.raises(ValueError):
             calc.total_score(10, lab, 10, 10, 30)
     else:
