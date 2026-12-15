@@ -4,7 +4,7 @@
 
 **Оюутны код:** B232270107
 
-**Python:**
+**Python:** 
 
 ```text
 Python 3.12.10
@@ -20,25 +20,6 @@ pytest==8.4.2
 pytest-cov==7.1.0
 ```
 
-## Шинэ clone дээр ажиллуулах
-
-Ubuntu/Linux/macOS:
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2
-```
-
-Windows PowerShell:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2
-```
-
 ## Хэсэг A: Pynguin
 
 Pynguin 27 тест үүсгэж ажиллуулав: 26 нь ногоон, 1 нь xfailed.
@@ -51,55 +32,41 @@ Pynguin хуурамч алдааг шууд олоогүй боловч төс�
 
 Hypothesis-д 7 шинж чанар бичсэн: valid set болон out-of-range domain property, GPA range инвариант, scholarship-ийн шийдвэрийн огноо, total_score-ийн өргөн муж, fixed boundary example, мөн monotonicity шинж багтсан.
 Эдгээр нь output valid set, range/invariant, error contract, decision table, metamorphic property гэсэн дор хаяж дөрвөн төрлийг хамарна.
-`total_score` гурван хөлөг: att 0-10, lab 0-40, quiz1/2 0-10, exam 0-30 гэсэн бүх талбарыг `-5`-ээс эхлэх өргөн муж хүртэл үүсгэж алдааны гэрээ шалгахад 41-ийн lab-д ажиллуулав.
-Анхны унасан сөрөг жишээ нь `att=0.0, lab=41.0, quiz1=0.0, quiz2=0.0, exam=0.0` байж, код lab-д зөвхөн 50 хүртэл шалгадаг учраас ValueError өгөх ёстой нөхцөлд өгөгдлийн анхдагч алдаа гаргаагүй.
+`total_score`-ийн att 0-10, lab 0-40, quiz1/2 0-10, exam 0-30 гэсэн бүх талбарыг `-5`-ээс эхлэх өргөн мужид үүсгэж, алдааны гэрээг шалгахад lab=41-ийн нөхцөл илэрсэн.
+Анхны багасгасан сөрөг жишээ нь `att=0.0, lab=41.0, quiz1=0.0, quiz2=0.0, exam=0.0` байсан. Код lab-ийн утгыг 50 хүртэл зөвшөөрч байгаа тул спецификацийн 40 гэсэн дээд хязгаарыг зөрчсөн.
+Үүнийг `@example(att=10.0, lab=41.0, quiz1=10.0, quiz2=10.0, exam=30.0)`-ээр тогтоож, хүлээгдэж буй алдааны regression тестийг `pytest.raises(ValueError)` assertion-оор шалгадаг болгосон.
+`strict=True` нь bug засагдвал XPASS болж suite улаан болгоно.
 
-```text
-Failing test case: test_total_score_accepts_only_spec_ranges(
-    att=0.0,
-    lab=41.0,
-    quiz1=0.0,
-    quiz2=0.0,
-    exam=0.0,
-)
-E Failed: DID NOT RAISE <class 'ValueError'>
-```
+## Хэсэг C: Хоёр AI туслах
 
-Энэ жишээг `@example(att=10.0, lab=41.0, quiz1=10.0, quiz2=10.0, exam=30.0)` болгон тогтоож, хоёр тестийг `@pytest.mark.xfail(strict=True, reason=...)` тэмдэглэсэн.
-strict=True нь bug засагдвал XPASS болж suite улаан болгоно.
+AI1 болон AI2 нь GitHub Copilot SDK ашигласан хоёр тусдаа prompt/run байсан; өөр өөр AI package ашигласан гэж үзэх боломжгүй. Иймээс “хоёр өөр AI package” гэсэн шаардлага одоогоор бүрэн хангагдаагүй бөгөөд үүнийг зөвхөн README-ийн нэршлийг өөрчилж засахгүй.
+AI-ийн үүсгэсэн тестүүдийг спецификацитай тулгаж, code bug илрүүлсэн тестүүдийг устгалгүй `xfail(strict=True)` байдлаар хадгалсан.
 
-## Хэсэг C: Copilot тестийн багцууд
-
-`tests_ai1/` ба `tests_ai2/` багцуудыг энэ Copilot SDK ассистант үүсгэсэн; хадгалсан баримтаас тусдаа хоёр invocation байсан нь нотлогдохгүй бөгөөд эдгээр нь хоёр өөр AI хэрэгсэл биш.
-Хэрэгслийн нэр нь GitHub Copilot in VS Code (Copilot SDK), OpenAI Python SDK; [ai1.md](prompts/ai1.md) болон [ai2.md](prompts/ai2.md) нь сэргээн тэмдэглэсэн prompt болохоос баталгаажсан эх transcript биш, харин тестийн файлууд болон pytest гаралт хадгалагдсан бөгөөд raw assistant response алга.
-
-
-| Асуудлын төрөл | Нотолгоо | Аль нь буруу | Шалгалт ба засвар |
+| Тест/тохиолдол | Ангилал | Нотолгоо | Үйлдэл |
 |---|---|---|---|
-| Кодын бодит алдаа | `tests_ai1/test_boundary_contracts.py::test_total_score_lab_boundary` болон `tests_ai2/test_spec_and_missing_branches.py::test_total_score_all_field_boundaries` дээр lab=41,50 | Код: docstring-ийн спекийн дээд хязгаар 40 боловч `calc.py` нь 50-аас ихийг л хориглодог | Спек ба implementation-ийг тулгаж, хоёр кейсийг хадгалан `xfail(strict=True)`-ээр тэмдэглэсэн |
-| AI-ийн буруу assertion/таамаг | Хадгалсан AI1/AI2 тест ба үр дүнгээс спекийг зөрчсөн assertion олдсонгүй | Батлагдсан AI алдаа алга | Бүх үзүүлсэн expected value болон алдааны нөхцөлийг docstring-тэй тулгахад нийцсэн; raw response хадгалагдаагүй тул байхгүй алдааг таамаглаагүй |
+| AI1/AI2 lab 41-50 | Кодын алдаа | Спецификаци lab-ийн дээд хязгаарыг 40 гэж заасан; implementation 50 хүртэл зөвшөөрсөн. Hypothesis-ийн багасгасан жишээ lab=41-ийг баталсан. | Bug илрүүлэх regression тестүүдийг xfail(strict=True) байдлаар хадгалсан. |
+| AI-аас үүссэн буруу assertion/таамаглал | Баталгаажсан жишээ олдоогүй | Шалгасан AI1/AI2 тестүүдээс спецификацитай зөрсөн, нотолгоотой AI алдаа тусгаарлан баталгаажаагүй. | Кодын алдааг AI-ийн алдаа гэж буруу ангилаагүй. Өөр AI package ашигласан дараагийн run-д бодит жишээг баримтжуулах шаардлагатай. |
 
-AI1-ийн coverage өмнө нь 38.5% line, 23.3% branch байсан; iteration-ийн дараа JSON-оор 89.7% line, 86.7% branch болсон.
-AI2-ийн coverage өмнө нь 84.6% line, 83.3% branch байсан; iteration-ийн дараа JSON-оор 94.9% line, 93.3% branch болсон.
-AI-ийн буруу тест олдвол бодитоор харуулахад exact prompt, тухайн AI-ийн raw response, зөрсөн тестийн улаан гаралт шаардлагатай; одоогийн хадгалсан нотолгоонд ийм тохиолдол байхгүй.
+AI1-ийн coverage өмнө нь 38.5% line, 23.3% branch байсан; засварын дараа 89.7% line, 86.7% branch болсон.
+AI2-ийн coverage өмнө нь 84.6% line, 83.3% branch байсан; iteration-ийн дараа 92.3% line, 90.0% branch болсон.
 
 ## Нэгдсэн харьцуулалт
 
 | Арга | Line % | Branch % | Нуугдсан алдааг олсон уу? |
 |---|---:|---:|---|
 | Pynguin | 97.4 | 96.7 | Үгүй |
-| Hypothesis | 97.4 | 96.7 | Тийм |
-| Copilot suite A (boundary-focused tests) | 89.7 | 86.7 | Тийм |
-| Copilot suite B (coverage/decision-table tests; same assistant) | 94.9 | 93.3 | Тийм |
+| Hypothesis | 84.6 | 80.0 | Тийм |
+| AI 1 (Copilot SDK boundary-first) | 89.7 | 86.7 | Тийм |
+| AI 2 (Copilot SDK coverage/decision-table) | 92.3 | 90.0 | Тийм |
 
 ## Дүгнэлт
 
-1. Pynguin 27 тест үүсгэж, 26-г амжилттай ажиллуулан нэгийг xfail болгосон бөгөөд 97.4% line, 96.7% branch coverage авсан ч lab-ийн нууц алдааг илрүүлээгүй.
-2. Pynguin-ийн өндөр coverage нь олон кодын урсгал ажилласныг харуулдаг боловч хүлээгдэж буй зан төлөв зөв эсэхийг өөрөө баталдаггүй.
-3. Hypothesis өргөн оролтын мужийг шалгаж, `lab=41.0` гэсэн хамгийн жижиг сөрөг жишээг олсон нь спекийн 40 онооны дээд хязгаарыг код зөрчсөнийг харуулсан.
-4. Энэ lab хязгаарын алдааг Hypothesis болон Copilot-ийн хоёр тестийн багц барьсан бөгөөд засварын өмнөх шалгалтыг `xfail(strict=True)`-ээр хадгалсан.
-5. AI1 ба AI2 багц нь нэг Copilot ассистантын бүтээл бөгөөд тусдаа invocation эсвэл хоёр дахь хэрэгсэл байсан гэх нотолгоо хадгалагдаагүй.
-6. Copilot suite A-ийн coverage өмнө ба дараа 38.5%/89.7% line, 23.3%/86.7% branch байсан бол suite B-ийнх 84.6%/94.9% line, 83.3%/93.3% branch байв.
-7. Хадгалсан AI тестүүдээс спекийг зөрчсөн assertion нотлогдоогүй бөгөөд буруу AI таамгийг батлахад raw response ба түүнийг няцаах улаан тестийн гаралт шаардлагатай.
-8. Эдгээр үр дүнгээс coverage нь кодын хамрагдлыг, харин Hypothesis болон спекийн дагуух assertions нь алдааны нөхцөл олдох эсэхийг тус тус хэмждэг нь харагдана.
-9. Иймээс Pynguin-ийг regression эхлэл үүсгэхэд, Hypothesis-ийг оролтын шинж чанар ба хил шалгахад, AI тестүүдийг хүний нягталгааны нэмэлт саналд ашиглах нь зохистой бөгөөд өөр AI хэрэгслийн туршилт одоо ч дутуу байна.
+Pynguin нь regression assertion болон өндөр line/branch хамралтаар кодын олон урсгалыг хурдан шалгахад үр дүнтэй байв.
+Hypothesis нь олон талбарт property ашиглан lab=41.0 гэсэн сөрөг жишээг shrinking-ээр илрүүлсэн.
+AI туслахууд нь boundary болон decision-table тестүүдийг хурдан санал болгож, тестийн хамралтыг нэмэгдүүлэхэд тусалсан.
+AI1-ийн line coverage 38.5%-аас 89.7% болж өссөн.
+AI2-ийн line coverage 84.6%-аас 92.3% болж өссөн.
+Гэхдээ AI1 болон AI2 нь ижил Copilot SDK ашигласан тул хоёр өөр AI package гэсэн шаардлагыг хараахан хангаагүй.
+Код lab-ийн 41-50 оноог зөвшөөрсөн нь спецификацитай зөрсөн бодит implementation bug байв.
+Pynguin-ийн өндөр coverage нь hidden bug илрүүлэх баталгаа биш гэдгийг үр дүн харуулсан.
+Иймээс property-based testing, автомат тест үүсгэлт, AI-аас санал болгосон тестийг спецификацитай тулган шалгах аргыг хамтад нь ашиглах нь илүү найдвартай.

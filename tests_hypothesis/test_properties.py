@@ -68,8 +68,8 @@ def test_total_score_accepts_only_spec_ranges(att, lab, quiz1, quiz2, exam):
        exam=st.floats(min_value=0, max_value=30, allow_nan=False, allow_infinity=False))
 @pytest.mark.xfail(strict=True, reason="Fixed negative example: total_score accepts lab values through 50")
 def test_total_score_fixed_upper_boundary(att, lab, quiz1, quiz2, exam):
-    total = calc.total_score(att, lab, quiz1, quiz2, exam)
-    assert 0 <= total <= 100
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)
 
 
 @given(att=st.integers(min_value=-5, max_value=15),
