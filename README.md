@@ -55,7 +55,9 @@ py -3.12 -m venv .venv
 Өөрийн credential-ийг нууц хадгалалтаар тохируулж, доорх хувьсагчдыг process environment-д тавина:
 
 - `OPENAI_API_KEY`, `OPENAI_MODEL` (жишээ model: `gpt-4.1`)
-- `COPILOT_GITHUB_TOKEN`, `COPILOT_MODEL` (GitHub Copilot эрхтэй token; жишээ model: `gpt-5`)
+- `COPILOT_MODEL` (Copilot эрхтэй, CLI-д нэвтэрсэн хэрэглэгчийн model; жишээ model: `gpt-5`)
+
+Copilot CLI-г суулгаж, GitHub Copilot эрхтэй хэрэглэгчээр нэвтэрсэн байх шаардлагатай. Script нь SDK-ийн default logged-in user authentication ашиглана. `COPILOT_GITHUB_TOKEN` хувьсагч шаардлагагүй.
 
 Дараа нь:
 
@@ -64,7 +66,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe examples\run_copilot_sdk.py
 ```
 
-Амжилттай хариу авсан run бүр SDK/package, package version, model, бүтэн prompt, хариу, UTC цагтай тусдаа `results/sdk-run-*.json` файл үүсгэнэ. Эдгээр response файл credential агуулахгүй боловч prompt-д эх код орсон тул `.gitignore`-д оруулсан; шалгаж баталгаажуулсны дараа шаардлагатайг нь зориуд `git add -f` ашиглан version control-д нэмнэ. Runtime нь эхний хэрэглээнд Copilot SDK-ийн шаардлагатай runtime-г татаж болзошгүй. Эдгээр жишээ энэ аудитын үеэр API дуудаагүй; доорх AI package шаардлага одоогоор нотлогдоогүй хэвээр.
+Амжилттай хариу авсан run бүр SDK/package, package version, model, бүтэн prompt, prompt SHA-256, хариу, UTC цагтай тусдаа `results/sdk-run-*.json` файл үүсгэнэ. Эдгээр response файл credential агуулахгүй боловч prompt-д эх код орсон тул `.gitignore`-д оруулсан; шалгаж баталгаажуулсны дараа шаардлагатайг нь зориуд `git add -f` ашиглан version control-д нэмнэ. Copilot SDK runtime эхний хэрэглээнд татагдаж болно. Хоёр JSON файлыг үүсгэсний дараа ижил prompt ашигласан эсэхийг SHA-256-аар шалгаж, хоёр package-ийн бодит хэрэглээг нотлохын тулд JSON файлуудыг commit хийнэ. Энэ засвар нь ажиллуулах боломжтой capture workflow нэмсэн болохоос энэ commit өөрөө SDK call амжилттай болсон гэсэн нотолгоо биш.
 
 ## Хэсэг A: Pynguin
 
@@ -129,3 +131,10 @@ Coverage-ийн утгуудыг тухайн аргын `results/cov-*.json` ф
 7. Lab-ийн алдаа нь кодын бодит defect бөгөөд үүнийг AI-аас гарсан буруу санал гэж үзэх нотолгоо одоогоор алга.
 8. Хоёр SDK-д зориулсан ижил prompt-оор response JSON хадгалах script нэмсэн ч энэ орчинд credentials байгаагүй тул API дуудлага хийгдээгүй.
 9. Rubric-ийн хоёр package болон AI-ийн бодит алдааны шаардлагыг дуусгахад хэрэглэгч хоёр script-ийг эрхтэй credential-тэй орчинд ажиллуулж, жинхэнэ response-уудыг шинжлэх шаардлагатай.
+
+
+### AI SDK-ийн бодит хэрэглээг шалгах
+
+Хоёр script-ийг ажиллуулсны дараа амжилттай response JSON-ууд үүссэн эсэхийг шалгана. Хоёр JSON файлд бодит хариу, SDK/package нэр, model, хувилбар, timestamp, ижил prompt hash байх ёстой. Энэ нь package ашигласныг нотлоно; AI буруу санал гаргасныг дангаараа нотлохгүй.
+
+Бодит AI буруу саналын нотолгоо бүрдүүлэхдээ response JSON-оос AI-ийн яг хэлсэн буруу зөвлөмжийг сонгож, `results/ai-mistake-review.md`-д үгчлэн хуулна. Дараа нь docstring specification болон тухайн зөвлөмжийг няцаах тестийг заана. Хэрэв хоёр response-д буруу санал байхгүй бол энэ шаардлагыг FAIL хэвээр үлдээнэ; зориудаар зохиомол санал нэмэхгүй.
