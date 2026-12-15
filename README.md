@@ -66,7 +66,7 @@ Copilot CLI-г суулгаж, GitHub Copilot эрхтэй хэрэглэгчэ�
 .\.venv\Scripts\python.exe examples\run_copilot_sdk.py
 ```
 
-Амжилттай хариу авсан run бүр SDK/package, package version, model, бүтэн prompt, prompt SHA-256, хариу, UTC цагтай тусдаа `results/sdk-run-*.json` файл үүсгэнэ. Эдгээр response файл credential агуулахгүй боловч prompt-д эх код орсон тул `.gitignore`-д оруулсан; шалгаж баталгаажуулсны дараа шаардлагатайг нь зориуд `git add -f` ашиглан version control-д нэмнэ. Copilot SDK runtime эхний хэрэглээнд татагдаж болно. Хоёр JSON файлыг үүсгэсний дараа ижил prompt ашигласан эсэхийг SHA-256-аар шалгаж, хоёр package-ийн бодит хэрэглээг нотлохын тулд JSON файлуудыг commit хийнэ. Энэ засвар нь ажиллуулах боломжтой capture workflow нэмсэн болохоос энэ commit өөрөө SDK call амжилттай болсон гэсэн нотолгоо биш.
+Амжилттай хариу авсан run бүр SDK/package, package version, model, бүтэн prompt, prompt SHA-256, хариу, UTC цагтай тусдаа `results/sdk-run-*.json` файл үүсгэнэ. Хоёр run дууссаны дараа `python examples/check_sdk_evidence.py` ажиллуулж package болон ижил prompt hash-ийг шалгана. Эдгээр response файл credential агуулахгүй боловч prompt-д эх код орсон тул `.gitignore`-д оруулсан; шалгаж баталгаажуулсны дараа шаардлагатайг нь зориуд `git add -f` ашиглан version control-д нэмнэ. Copilot SDK runtime эхний хэрэглээнд татагдаж болно. Хоёр JSON файлыг үүсгэсний дараа ижил prompt ашигласан эсэхийг SHA-256-аар шалгаж, хоёр package-ийн бодит хэрэглээг нотлохын тулд JSON файлуудыг commit хийнэ. Энэ засвар нь ажиллуулах боломжтой capture workflow нэмсэн болохоос энэ commit өөрөө SDK call амжилттай болсон гэсэн нотолгоо биш.
 
 ## Хэсэг A: Pynguin
 
