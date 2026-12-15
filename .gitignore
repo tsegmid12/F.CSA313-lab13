@@ -4,6 +4,10 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 .coverage
+.env
+.env.*
+!.env.example
+results/sdk-run-*.json
 mutants/
 *.docx
 starter.zip

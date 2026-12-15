@@ -1,15 +1,15 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+platform win32 -- Python 3.14.3, pytest-8.4.2, pluggy-1.7.0
 rootdir: C:\4A\F.CSA313-lab13
 configfile: pyproject.toml
-plugins: hypothesis-6.173.4, platformdirs-4.15.1, cov-7.1.0
-collected 81 items
+plugins: anyio-4.16.0, hypothesis-6.173.4, platformdirs-4.15.1, cov-7.1.0
+collected 91 items
 
-tests_pynguin\test_calc.py .......x...................                   [ 33%]
-tests_hypothesis\test_properties.py ....xxs                              [ 41%]
-tests_ai1\test_boundary_contracts.py ........xx...............           [ 72%]
+tests_pynguin\test_calc.py .......x...................                   [ 29%]
+tests_hypothesis\test_properties.py ....xxs..........                    [ 48%]
+tests_ai1\test_boundary_contracts.py ........xx...............           [ 75%]
 tests_ai2\test_spec_and_missing_branches.py .............xx.......       [100%]
 ================================= Hypothesis ==================================
 
-`git apply .hypothesis\patches\2026-12-15--de5537da.patch` to add failing test cases to your code.
-================== 73 passed, 1 skipped, 7 xfailed in 1.01s ===================
+`git apply .hypothesis\patches\2026-12-15--c0c765d8.patch` to add failing test cases to your code.
+================== 83 passed, 1 skipped, 7 xfailed in 2.86s ===================

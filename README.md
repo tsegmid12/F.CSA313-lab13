@@ -7,22 +7,69 @@
 **Python:** 
 
 ```text
-Python 3.12.10
+Historical test artifacts: Python 3.12.10
+Fresh-environment verification: Python 3.14.3
 ```
 
-**pip freeze | grep -iE "pynguin|hypothesis|pytest|mutmut":**
+**pip freeze | grep -iE "copilot|openai|pynguin|hypothesis|pytest|mutmut":**
 
 ```text
 hypothesis==6.173.4
+microsoft-copilot-sdk==2.0.13
 mutmut==3.10.0
+openai==3.69.1
 pynguin==0.48.0
 pytest==8.4.2
 pytest-cov==7.1.0
 ```
 
+## Шинэ орчинд ажиллуулах
+
+Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2
+```
+
+Хамрах хүрээний JSON болон тайланг шинэчлэхийн тулд suite бүрийг тусад нь ажиллуулна:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests_pynguin --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-pynguin.json
+.\.venv\Scripts\python.exe -m pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-hypothesis.json
+.\.venv\Scripts\python.exe -m pytest tests_ai1 --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-ai1-after.json
+.\.venv\Scripts\python.exe -m pytest tests_ai2 --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-ai2-after.json
+.\.venv\Scripts\python.exe covpct.py results/cov-pynguin.json
+.\.venv\Scripts\python.exe covpct.py results/cov-hypothesis.json
+.\.venv\Scripts\python.exe covpct.py results/cov-ai1-before.json
+.\.venv\Scripts\python.exe covpct.py results/cov-ai1-after.json
+.\.venv\Scripts\python.exe covpct.py results/cov-ai2-before.json
+.\.venv\Scripts\python.exe covpct.py results/cov-ai2-after.json
+```
+
+## Хоёр SDK-г бодитоор ажиллуулах
+
+`examples/run_copilot_sdk.py` нь `microsoft-copilot-sdk`, `examples/run_openai_sdk.py` нь `openai` package ашиглана. Хоёулаа `prompts/sdk_comparison.md`-ийн ижил prompt болон ижил эх код/тестийн контекстийг ашиглана. `.env.example` нь зөвхөн placeholder; скриптүүд `.env` файлыг уншихгүй, process environment variables-ээс credential болон model-ийг авна.
+
+Өөрийн credential-ийг нууц хадгалалтаар тохируулж, доорх хувьсагчдыг process environment-д тавина:
+
+- `OPENAI_API_KEY`, `OPENAI_MODEL` (жишээ model: `gpt-4.1`)
+- `COPILOT_GITHUB_TOKEN`, `COPILOT_MODEL` (GitHub Copilot эрхтэй token; жишээ model: `gpt-5`)
+
+Дараа нь:
+
+```powershell
+.\.venv\Scripts\python.exe examples\run_openai_sdk.py
+.\.venv\Scripts\python.exe examples\run_copilot_sdk.py
+```
+
+Амжилттай хариу авсан run бүр SDK/package, package version, model, бүтэн prompt, хариу, UTC цагтай тусдаа `results/sdk-run-*.json` файл үүсгэнэ. Эдгээр response файл credential агуулахгүй боловч prompt-д эх код орсон тул `.gitignore`-д оруулсан; шалгаж баталгаажуулсны дараа шаардлагатайг нь зориуд `git add -f` ашиглан version control-д нэмнэ. Runtime нь эхний хэрэглээнд Copilot SDK-ийн шаардлагатай runtime-г татаж болзошгүй. Эдгээр жишээ энэ аудитын үеэр API дуудаагүй; доорх AI package шаардлага одоогоор нотлогдоогүй хэвээр.
+
 ## Хэсэг A: Pynguin
 
 Pynguin 27 тест үүсгэж ажиллуулав: 26 нь ногоон, 1 нь xfailed.
+`results/pynguin-run.txt` дахь generator log test-case execution timeout diagnostics агуулдаг; дээрх тоо нь үүссэн тестүүдийг pytest-ээр ажиллуулсан хадгалсан үр дүн.
 Үүссэн тестүүдийн дотор `test_3` нь `letter_grade(30)` утгыг "F" гэж regression маягаар хадгалж буйг, `test_11` нь GPA-гийн утгыг `pytest.approx(1.0)` гэж шалгаж буйг ажив.
 Мөн `test_7` нь `letter_grade(90) == "A"` баталгааг тулгаад даруй хойно `gpa(scores=lambda...)` руу дамжуулж xfail болсон; түр зуурын амжилт биш, загварын утга нь ValueError биш өөр exception төрлийг өгөх хандлагыг илэрхийлсэн тул Pynguin автоматаар `xfail(strict=True)` тавьсан.
 Pynguin assertion-ууд нь тухайн боловсролын явцад ажиглагдсан одоогийн зан төлөвийг canonical test болгон тэмдэглэдэг; тэдгээр нь буруу зан төлөвийг автоматаар «зөв» гэж магадлахгүй.
@@ -32,41 +79,51 @@ Pynguin хуурамч алдааг шууд олоогүй боловч төс�
 
 Hypothesis-д 7 шинж чанар бичсэн: valid set болон out-of-range domain property, GPA range инвариант, scholarship-ийн шийдвэрийн огноо, total_score-ийн өргөн муж, fixed boundary example, мөн monotonicity шинж багтсан.
 Эдгээр нь output valid set, range/invariant, error contract, decision table, metamorphic property гэсэн дор хаяж дөрвөн төрлийг хамарна.
+Float, integer, list, boolean төрлүүд ашигласан; `@example`-ээр дүнгийн ангилал болон scholarship-ийн шийдвэрийн хилүүдийг тогтмол шалгаж, `total_score`-ийн бүх талбарын invalid утга болон хоосон GPA-ийн гэрээг нэмэлтээр параметржүүлсэн.
 `total_score`-ийн att 0-10, lab 0-40, quiz1/2 0-10, exam 0-30 гэсэн бүх талбарыг `-5`-ээс эхлэх өргөн мужид үүсгэж, алдааны гэрээг шалгахад lab=41-ийн нөхцөл илэрсэн.
 Анхны багасгасан сөрөг жишээ нь `att=0.0, lab=41.0, quiz1=0.0, quiz2=0.0, exam=0.0` байсан. Код lab-ийн утгыг 50 хүртэл зөвшөөрч байгаа тул спецификацийн 40 гэсэн дээд хязгаарыг зөрчсөн.
 Үүнийг `@example(att=10.0, lab=41.0, quiz1=10.0, quiz2=10.0, exam=30.0)`-ээр тогтоож, хүлээгдэж буй алдааны regression тестийг `pytest.raises(ValueError)` assertion-оор шалгадаг болгосон.
 `strict=True` нь bug засагдвал XPASS болж suite улаан болгоно.
 
-## Хэсэг C: AI-аар үүсгэсэн тестийн багцууд
+## Хэсэг C: AI тестийн баримт ба харьцуулалт
 
-`prompts/ai1.md` нь GitHub Copilot in VS Code (Copilot SDK) гэж тэмдэглэсэн. `prompts/ai2.md`-ийн хэрэгслийн талбарт OpenAI Python SDK гэж бичсэн боловч тухайн бүртгэлийн өмнөх хувилбар Copilot run гэж тэмдэглэсэн байдаг. Хоёр prompt хоёулаа баталгаажсан transcript биш, дараа нь сэргээн бичсэн бүртгэл бөгөөд raw assistant response тусад нь хадгалагдаагүй. Иймээс хэрэгслийн хэрэглээг бие даан шалгах боломжгүй; package-ийн шаардлага хангаагүй гэж дүгнэх үндэслэл ч, хангасан гэж батлах хангалттай нотолгоо ч алга.
+`tests_ai1/` болон `tests_ai2/` нь хадгалагдсан тестийн багцууд; `prompts/ai1.md`, `prompts/ai2.md` нь баталгаажсан transcript биш retrospective prompt record. Тестийн assertion-уудыг `calc.py`-ийн docstring specification-тай бие даан тулгасан; лабораторийн хил шалгалт нь санаатай bug-ийг илрүүлэх ёстой тул strict xfail хэвээр. Raw assistant response болон бодит SDK call-ийн үр дүн байхгүй тул өмнөх тестийг аль package/model үүсгэсэн гэдгийг одоогоор бие даан батлах боломжгүй. AI1-ийн prompt record Copilot SDK гэж тэмдэглэдэг; AI2-ийн record OpenAI Python SDK гэж тэмдэглэсэн ч өмнөх хувилбартаа Copilot run гэж зөрүүтэй тэмдэглэсэн. Иймээс аль аль package-ийн бодит хэрэглээ болон хоёр package-ийн шаардлагын биелэлтийг PASS гэж зарлаагүй.
 
-| Тест/тохиолдол | Ангилал | Нотолгоо | Үйлдэл |
-|---|---|---|---|
-| AI1/AI2-ийн lab=41,50 шалгалтууд | Кодын алдаа илрүүлсэн тест | Спецификаци lab-ийн дээд хязгаарыг 40 гэж заасан ч implementation 50 хүртэл зөвшөөрсөн. Hypothesis-ийн багасгасан жишээ lab=41-ийг баталсан. | Зөрчлийг харуулах тестүүдийг `xfail(strict=True)` байдлаар хадгалсан. Энэ нь кодын алдааны жишээ болохоос AI-ийн буруу assertion биш. |
-| AI-аас үүссэн буруу assertion/таамаглал | Баталгаажсан жишээ байхгүй | Хадгалсан тестүүдээс спецификацитай зөрсөн, нотолгоогоор баталгаажсан AI алдаа тогтоогдоогүй. Raw response байхгүй тул AI-ийн алдааны жишээг бие даан шалгах боломжгүй. | Кодын алдааг AI-ийн алдаа гэж ангилаагүй; AI-ийн алдааны жишээ батлагдсан мэтээр тайлагнаагүй. |
+| Тохиолдол | Ангилал | Баримт ба шалгалт |
+|---|---|---|
+| `lab=41` болон `lab=50` | Кодын бодит алдаа | Спецификаци `lab`-ийг 0-40 гэж заадаг боловч `calc.py` 50 хүртэл хүлээн авдаг. Hypothesis-ийн багасгасан жишээ `att=0.0, lab=41.0, quiz1=0.0, quiz2=0.0, exam=0.0`; AI test files-ийн ижил хил шалгалтууд strict xfail хэвээр үлдсэн. |
+| AI-аас ирсэн буруу санал | Нотолгоо дутуу | Өмнөх raw assistant response алга. Lab-ийн алдааг илрүүлсэн тест нь implementation-ийн зөрчлийн нотолгоо болохоос AI буруу санал гаргасны нотолгоо биш. |
 
-Coverage JSON дахь statement coverage (`percent_statements_covered`) болон branch coverage-ийн утгыг ашиглав:
+Бодит AI алдааг батлахын тулд хоёр SDK script-ийг credential-тэй орчинд ажиллуулж, үүссэн JSON-оос package/model болон буруу саналыг яг эшилнэ; уг саналыг спецификацитай тулгаж, focused тестээр нотолж, тестийн үр дүн ба зөв шалгах арга/засварыг тэмдэглэнэ. Тэр баримт үүсэхээс өмнө AI-ийн алдааны жишээ эсвэл SDK хэрэглээг хийсвэрээр тайлагнахгүй.
 
-- AI1: 38.5% / 23.3%-аас 89.7% / 86.7% болсон.
-- AI2: 84.6% / 83.3%-аас 94.9% / 93.3% болсон.
+Хамрах хүрээний хүснэгтэд JSON-ийн `percent_statements_covered` болон `percent_branches_covered` талбаруудыг ашиглав; эдгээр нь `covpct.py`-ийн `covered_lines / num_statements` болон `covered_branches / num_branches` тооцоотой таарна. AI1 ба AI2-ийн өмнөх/дараах утгууд:
+
+| Suite | Өмнөх Line % | Өмнөх Branch % | Дараах Line % | Дараах Branch % |
+|---|---:|---:|---:|---:|
+| AI1 | 38.5 | 23.3 | 89.7 | 86.7 |
+| AI2 | 84.6 | 83.3 | 94.9 | 93.3 |
+
+Hypothesis-ийн нэмсэн тогтмол decision/field хил шалгалтын дараах одоогийн JSON coverage 100.0% line, 100.0% branch; өмнөх 97.4%/96.7% JSON-ийг шинэ хэмжилтээр сольсон.
 
 ## Нэгдсэн харьцуулалт
 
-| Арга | Statement % | Branch % | Нуугдсан алдааг олсон уу? |
+| Арга | Line % | Branch % | Нуугдсан алдааг олсон уу? |
 |---|---:|---:|---|
 | Pynguin | 97.4 | 96.7 | Үгүй |
-| Hypothesis | 84.6 | 80.0 | Тийм |
-| AI 1 (Copilot SDK boundary-first) | 89.7 | 86.7 | Тийм |
-| AI 2 (хэрэгслийн бүртгэл зөрүүтэй) | 94.9 | 93.3 | Тийм |
+| Hypothesis | 100.0 | 100.0 | Тийм |
+| AI1 (boundary-focused suite; package attribution unverified) | 89.7 | 86.7 | Тийм |
+| AI2 (decision-table suite; package attribution conflicting) | 94.9 | 93.3 | Тийм |
+
+Нэгдсэн pytest-ийн цэвэр Python 3.14.3 орчин дахь хамгийн сүүлийн баталгаажуулалт: `83 passed, 1 skipped, 7 xfailed`; suite бүрийн өмнөх хадгалсан гаралт `results/` дотор байна. Эдгээр нь тестийн багцуудыг шалгасны нотолгоо болохоос AI package-аар тест үүсгэсэн нотолгоо биш.
 
 ## Дүгнэлт
 
-Pynguin нь regression assertion болон өндөр statement/branch хамралтаар кодын олон урсгалыг хурдан шалгахад үр дүнтэй байв.
-Hypothesis нь олон талбарт property ашиглан lab=41.0 гэсэн сөрөг жишээг shrinking-ээр илрүүлсэн.
-AI туслахууд нь boundary болон decision-table тестүүдийг хурдан санал болгож, тестийн хамралтыг нэмэгдүүлэхэд тусалсан.
-AI1-ийн statement coverage 38.5%-аас 89.7% болж, AI2-ийнх 84.6%-аас 94.9% болж өссөн.
-Prompt бүртгэлүүд өөр хэрэгслийн нэр заадаг боловч retrospective record бөгөөд raw assistant response байхгүй тул package-ийн шаардлага хангагдсан эсэхийг баталгаатай дүгнэх боломжгүй.
-Код lab-ийн 41-50 оноог зөвшөөрсөн нь спецификацитай зөрсөн бодит implementation bug байв.
-Pynguin-ийн өндөр coverage нь hidden bug илрүүлэх баталгаа биш гэдгийг үр дүн харуулсан.
-Иймээс property-based testing, автомат тест үүсгэлт, AI-аас санал болгосон тестийг спецификацитай тулган шалгах аргыг хамтад нь ашиглах нь илүү найдвартай.
+1. Pynguin 27 тестийн 26-г амжилттай, нэгийг xfail болгосон бөгөөд 97.4% line ба 96.7% branch coverage авсан ч lab-ийн алдааг илрүүлээгүй.
+2. Hypothesis-ийн долоон property болон explicit boundary cases нь float, int, list, bool утгуудыг хамарч, lab=41 гэсэн багасгасан сөрөг жишээг илрүүлсэн.
+3. Спецификаци lab-ийн дээд хязгаарыг 40 гэж заадаг бол зориудаар өөрчлөхгүй үлдээсэн `calc.py` 50 хүртэл хүлээн авдаг.
+4. Lab-ийн regression шалгалтууд `pytest.raises(ValueError)` болон `xfail(strict=True)` ашиглан энэ зөрчлийг арилгалгүйгээр ил тод хадгалсан.
+5. AI1 ба AI2 тестийн багцуудыг спецификацитай бие даан тулгасан боловч тэдгээрийн үүсгэгч package/model-ийг raw response байхгүйгээс баталж чадахгүй.
+6. AI1-ийн coverage 38.5%/23.3%-аас 89.7%/86.7%, AI2-ийн coverage 84.6%/83.3%-аас 94.9%/93.3% болсон.
+7. Lab-ийн алдаа нь кодын бодит defect бөгөөд үүнийг AI-аас гарсан буруу санал гэж үзэх нотолгоо одоогоор алга.
+8. Хоёр SDK-д зориулсан ижил prompt-оор response JSON хадгалах script нэмсэн ч энэ орчинд credentials байгаагүй тул API дуудлага хийгдээгүй.
+9. Rubric-ийн хоёр package болон AI-ийн бодит алдааны шаардлагыг дуусгахад хэрэглэгч хоёр script-ийг эрхтэй credential-тэй орчинд ажиллуулж, жинхэнэ response-уудыг шинжлэх шаардлагатай.
