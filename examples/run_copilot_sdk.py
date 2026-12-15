@@ -1,20 +1,18 @@
 import asyncio
 
+from copilot import CopilotClient
+from copilot.session_events import AssistantMessageData
+
 from sdk_common import build_prompt, require_environment_variable, save_response
 
 
 async def run() -> None:
-    from copilot import CopilotClient
-    from copilot.session_events import AssistantMessageData
-
-    token = require_environment_variable("COPILOT_GITHUB_TOKEN")
     model = require_environment_variable("COPILOT_MODEL")
     prompt = build_prompt()
 
-    async with CopilotClient(
-        mode="empty",
-        github={"token": token},
-    ) as client:
+    # Authenticate the GitHub Copilot CLI before running this script.
+    # The SDK uses the logged-in Copilot identity; no PAT is stored here.
+    async with CopilotClient(mode="empty") as client:
         async with await client.create_session(model=model) as session:
             event = await session.send_and_wait(prompt)
 
