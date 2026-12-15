@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\4A\F.CSA313-lab13
+configfile: pyproject.toml
+plugins: hypothesis-6.173.4, platformdirs-4.15.1, cov-7.1.0
+collected 20 items
+
+tests_ai2\test_spec_and_missing_branches.py .............x......         [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      6     30      3    84%   24, 40-42, 47, 68
+-----------------------------------------------------
+TOTAL        39      6     30      3    84%
+Coverage JSON written to file results/cov-ai2-before.json
+======================== 19 passed, 1 xfailed in 0.31s ========================

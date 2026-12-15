@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\4A\F.CSA313-lab13
+configfile: pyproject.toml
+plugins: hypothesis-6.173.4, platformdirs-4.15.1, cov-7.1.0
+collected 13 items
+
+tests_ai1\test_boundary_contracts.py ........xx...                       [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39     24     30      5    32%   25-33, 40-42, 48-56, 61, 65, 67
+-----------------------------------------------------
+TOTAL        39     24     30      5    32%
+Coverage JSON written to file results/cov-ai1-before.json
+======================== 11 passed, 2 xfailed in 0.30s ========================
