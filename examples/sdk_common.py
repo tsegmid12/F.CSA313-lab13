@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from datetime import datetime, timezone
@@ -13,8 +14,6 @@ CONTEXT_FILES = (
     "tests_hypothesis/test_properties.py",
     "tests_ai1/test_boundary_contracts.py",
     "tests_ai2/test_spec_and_missing_branches.py",
-    "prompts/ai1.md",
-    "prompts/ai2.md",
 )
 
 
@@ -51,6 +50,7 @@ def save_response(
         "package": package,
         "package_version": version(package),
         "model": model,
+        "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
         "prompt": prompt,
         "response": response,
     }
