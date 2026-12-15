@@ -1,0 +1,54 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\4A\F.CSA313-lab13
+configfile: pyproject.toml
+plugins: hypothesis-6.173.4, platformdirs-4.15.1, cov-7.1.0
+collected 7 items
+
+tests_hypothesis\test_properties.py ....FFs                              [100%]
+
+================================== FAILURES ===================================
+__________________ test_total_score_accepts_only_spec_ranges __________________
+
+    @settings(max_examples=5000)
+>   @given(att=st.floats(min_value=-5, max_value=15, allow_nan=False, allow_infinity=False),
+                   ^^^
+           lab=st.floats(min_value=-5, max_value=55, allow_nan=False, allow_infinity=False),
+           quiz1=st.floats(min_value=-5, max_value=15, allow_nan=False, allow_infinity=False),
+           quiz2=st.floats(min_value=-5, max_value=15, allow_nan=False, allow_infinity=False),
+           exam=st.floats(min_value=-5, max_value=35, allow_nan=False, allow_infinity=False))
+
+tests_hypothesis\test_properties.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+att = 0.0, lab = 41.0, quiz1 = 0.0, quiz2 = 0.0, exam = 0.0
+
+    @settings(max_examples=5000)
+    @given(att=st.floats(min_value=-5, max_value=15, allow_nan=False, allow_infinity=False),
+           lab=st.floats(min_value=-5, max_value=55, allow_nan=False, allow_infinity=False),
+           quiz1=st.floats(min_value=-5, max_value=15, allow_nan=False, allow_infinity=False),
+           quiz2=st.floats(min_value=-5, max_value=15, allow_nan=False, allow_infinity=False),
+           exam=st.floats(min_value=-5, max_value=35, allow_nan=False, allow_infinity=False))
+    def test_total_score_accepts_only_spec_ranges(att, lab, quiz1, quiz2, exam):
+        limits = [(att, 0, 10), (lab, 0, 40), (quiz1, 0, 10), (quiz2, 0, 10), (exam, 0, 30)]
+        if any(value < low or value > high for value, low, high in limits):
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+E           Failing test case: test_total_score_accepts_only_spec_ranges(
+E               att=0.0,
+E               lab=41.0,
+E               quiz1=0.0,
+E               quiz2=0.0,
+E               exam=0.0,
+E           )
+
+tests_hypothesis\test_properties.py:54: Failed
+____________________ test_total_score_fixed_upper_boundary ____________________
+[XPASS(strict)] Fixed negative example: total_score accepts lab values through 50
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-15--cfc31d2a.patch` to add failing test cases to your code.
+=========================== short test summary info ===========================
+FAILED tests_hypothesis/test_properties.py::test_total_score_accepts_only_spec_ranges
+FAILED tests_hypothesis/test_properties.py::test_total_score_fixed_upper_boundary
+=================== 2 failed, 4 passed, 1 skipped in 14.48s ===================

@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\4A\F.CSA313-lab13
+configfile: pyproject.toml
+plugins: hypothesis-6.173.4, platformdirs-4.15.1, cov-7.1.0
+collected 7 items
+
+tests_hypothesis\test_properties.py ....xxs                              [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      6     30      6    83%   41, 51, 61, 63, 65, 67
+-----------------------------------------------------
+TOTAL        39      6     30      6    83%
+Coverage JSON written to file results/cov-hypothesis.json
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-15--de5537da.patch` to add failing test cases to your code.
+=================== 4 passed, 1 skipped, 2 xfailed in 1.54s ===================
