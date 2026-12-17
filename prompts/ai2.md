@@ -44,7 +44,7 @@ Return:
 
 ## Generated test artifact
 
-The preserved test artifact is `tests_ai_claude/calc.py`. It contains independent specification helpers, functional tests, boundary tests, invalid-input tests, scholarship decision-table cases, exception-contract tests, and property/invariant checks.
+The preserved test artifact is `tests_ai2/test_calc.py`. It contains independent specification helpers, functional tests, boundary tests, invalid-input tests, scholarship decision-table cases, exception-contract tests, and property/invariant checks.
 
 ## Defect reported
 
@@ -64,9 +64,9 @@ The strict expected-failure tests are:
 ## Verification
 
 Repository-root command to reproduce the saved run:
-`python -m pytest tests_ai_claude/calc.py -v -rxX`
+`python -m pytest tests_ai2/test_calc.py -v -rxX`
 
-The model's reported short command was `python -m pytest test_calc.py -v -rxX` when run from the test file's directory. The preserved pytest output identifies the repository-relative test path as `tests_ai_claude/calc.py`.
+The model's reported short command was `python -m pytest test_calc.py -v -rxX` when run from the test file's directory. The preserved pytest output identifies the repository-relative test path as `tests_ai2/test_calc.py`.
 
 Saved result in `results/ai-claude-run.txt`:
 - 142 tests collected

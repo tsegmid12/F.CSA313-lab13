@@ -62,7 +62,7 @@ F.CSA313-lab13/
     └── coverage JSON болон хувь тооцоолсон тайлангууд
 ```
 
-> Claude-ийн тестийн файл анхны run-ийн нотолгоотой ижил замтай байлгахын тулд `tests_ai_claude/calc.py` нэрээр хадгалагдсан. Иймээс уг файлыг pytest-д directory discovery-оор бус, яг файлын замаар зааж ажиллуулна.
+> Claude-ийн тестийн файл анхны run-ийн нотолгоотой ижил замтай байлгахын тулд `tests_ai2/test_calc.py` нэрээр хадгалагдсан. Иймээс уг файлыг pytest-д directory discovery-оор бус, яг файлын замаар зааж ажиллуулна.
 
 ## Шинэ орчинд ажиллуулах
 
@@ -76,7 +76,7 @@ py -m venv .venv
 Бүх тестийн багцыг ажиллуулах:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2 tests_ai_gpt6 tests_ai_claude/calc.py -v
+.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2 tests_ai_gpt6 tests_ai2/test_calc.py -v
 ```
 
 Suite бүрийг тусад нь ажиллуулах:
@@ -87,7 +87,7 @@ Suite бүрийг тусад нь ажиллуулах:
 .\.venv\Scripts\python.exe -m pytest tests_ai1 -v
 .\.venv\Scripts\python.exe -m pytest tests_ai2 -v
 .\.venv\Scripts\python.exe -m pytest tests_ai_gpt6 -v
-.\.venv\Scripts\python.exe -m pytest tests_ai_claude/calc.py -v -rxX
+.\.venv\Scripts\python.exe -m pytest tests_ai2/test_calc.py -v -rxX
 ```
 
 Coverage тайлан үүсгэх жишээ:
@@ -96,7 +96,7 @@ Coverage тайлан үүсгэх жишээ:
 .\.venv\Scripts\python.exe -m pytest tests_pynguin --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-pynguin.json
 .\.venv\Scripts\python.exe -m pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-hypothesis.json
 .\.venv\Scripts\python.exe -m pytest tests_ai_gpt6 --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-gpt6.json
-.\.venv\Scripts\python.exe -m pytest tests_ai_claude/calc.py --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-claude.json
+.\.venv\Scripts\python.exe -m pytest tests_ai2/test_calc.py --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-claude.json
 ```
 
 Coverage-ийн одоогийн хадгалсан хэмжилтүүд Python-ийн өөр өөр орчинд хийгдсэн тул шинэ орчинд дахин ажиллуулахад тоон үр дүн бага зэрэг өөр байж болно. Хуучин log-ийг шинэ run-ийн үр дүн мэтээр тайлбарлаж болохгүй.
@@ -139,7 +139,7 @@ Hypothesis нь `total_score`-ийн lab онооны алдааг багасг�
 
 - Model: GPT-6.
 - Run date: 2026-12-17.
-- Тест: `tests_ai_gpt6/test_spec_contracts.py`.
+- Тест: `tests_ai1/test_calc.py`.
 - Prompt/provenance: `prompts/gpt6-run.md`.
 - Pytest log: `results/ai-gpt6-run.txt`.
 - Орчин: Python 3.14.3, pytest 8.4.2.
@@ -152,13 +152,13 @@ Hypothesis нь `total_score`-ийн lab онооны алдааг багасг�
 - Provider: Anthropic.
 - Model: Claude Sonnet 5.5.
 - Run date/time: 2026-12-17, ойролцоогоор 10:08 (UTC+08:00); хэрэглэгчийн мэдээлсэн хугацаа.
-- Тест: `tests_ai_claude/calc.py`.
+- Тест: `tests_ai2/test_calc.py`.
 - Prompt/provenance: `prompts/claude-run.md`.
 - Pytest log: `results/ai-claude-run.txt`.
 - Орчин: Python 3.14.3, pytest 8.4.2 (хадгалсан log-оос).
 - Үр дүн: 142 тест цуглуулж, 138 passed, 4 xfailed, 0 failed.
 
-Claude-ийн дөрвөн XFAIL нь lab-ийн 40 гэсэн дээд хязгаар ба implementation-ийн 50 гэсэн хязгаарын зөрчлийг, мөн нийт оноо 100-аас хэтрэх боломжийг шалгана. Prompt болон тестийн artifact хадгалагдсан. Raw assistant response тусдаа файл хэлбэрээр архивлагдаагүй тул `tests_ai_claude/calc.py`-г үүсгэсэн кодын artifact гэж үзэх бөгөөд хадгалагдаагүй transcript-ийг зохиомлоор нөхөөгүй.
+Claude-ийн дөрвөн XFAIL нь lab-ийн 40 гэсэн дээд хязгаар ба implementation-ийн 50 гэсэн хязгаарын зөрчлийг, мөн нийт оноо 100-аас хэтрэх боломжийг шалгана. Prompt болон тестийн artifact хадгалагдсан. Raw assistant response тусдаа файл хэлбэрээр архивлагдаагүй тул `tests_ai2/test_calc.py`-г үүсгэсэн кодын artifact гэж үзэх бөгөөд хадгалагдаагүй transcript-ийг зохиомлоор нөхөөгүй.
 
 ### AI-ийн үр дүнгийн харьцуулалт
 
