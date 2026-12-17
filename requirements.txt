@@ -4,5 +4,3 @@ pytest-cov==7.1.0
 hypothesis==6.173.4
 pynguin==0.48.0
 mutmut==3.10.0
-microsoft-copilot-sdk==2.0.13
-openai==3.69.1
