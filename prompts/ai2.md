@@ -68,7 +68,7 @@ Repository-root command to reproduce the saved run:
 
 The model's reported short command was `python -m pytest test_calc.py -v -rxX` when run from the test file's directory. The preserved pytest output identifies the repository-relative test path as `tests_ai2/test_calc.py`.
 
-Saved result in `results/ai-claude-run.txt`:
+Saved result in `results/pytest-ai2-after.txt`:
 - 142 tests collected
 - 138 passed
 - 4 xfailed
