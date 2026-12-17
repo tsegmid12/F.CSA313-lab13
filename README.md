@@ -79,10 +79,10 @@ Float, integer, list, boolean төрлүүд ашигласан; `@example`-ээ
 
 | Тест | Алдааны мөр | AI буруу юу, код буруу юу? | Авсан арга хэмжээ |
 |---|---:|---|---|
-| AI1 `test_total_score_lab_boundary[41-True]` | `calc.py:56` — `lab > 50` шалгалт | Код буруу: спецификаци 40 хүртэл зөвшөөрөх ёстой, харин хэрэгжүүлэлт 50 хүртэл зөвшөөрч байна. Тестийн AI гарал үүсэл баталгаагүй. | `xfail(strict=True)` болгож, defect-ийг regression шалгалтаар ил тод тэмдэглэсэн; implementation-ийг өөрчлөөгүй. |
-| AI1 `test_total_score_lab_boundary[50-True]` | `calc.py:56` — `lab > 50` шалгалт | Код буруу: 50 нь спецификацийн 40 дээд хязгаараас давсан ч код хүлээн авна. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; зөвшөөрөгдөх хязгаарын зөрчлийг тэмдэглэсэн. |
-| AI2 `test_total_score_all_field_boundaries[lab-41]` | `calc.py:56` — `lab > 50` шалгалт | Код буруу: lab=41 нь спецификацийн дагуу ValueError өгөх ёстой. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; бүх онооны талбарын boundary тестэд оруулсан. |
-| AI2 `test_total_score_all_field_boundaries[lab-50]` | `calc.py:56` — `lab > 50` шалгалт | Код буруу: lab=50 нь зөвшөөрөгдөх 0-40 мужийн гадна. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; field-by-field шалгалтаар баримтжуулсан. |
+| AI1 `test_total_score_lab_boundary[41-True]` | `calc.py:62` — `lab > 50` шалгалт | Код буруу: спецификаци 40 хүртэл зөвшөөрөх ёстой, харин хэрэгжүүлэлт 50 хүртэл зөвшөөрч байна. Тестийн AI гарал үүсэл баталгаагүй. | `xfail(strict=True)` болгож, defect-ийг regression шалгалтаар ил тод тэмдэглэсэн; implementation-ийг өөрчлөөгүй. |
+| AI1 `test_total_score_lab_boundary[50-True]` | `calc.py:62` — `lab > 50` шалгалт | Код буруу: 50 нь спецификацийн 40 дээд хязгаараас давсан ч код хүлээн авна. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; зөвшөөрөгдөх хязгаарын зөрчлийг тэмдэглэсэн. |
+| AI2 `test_total_score_all_field_boundaries[lab-41]` | `calc.py:62` — `lab > 50` шалгалт | Код буруу: lab=41 нь спецификацийн дагуу ValueError өгөх ёстой. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; бүх онооны талбарын boundary тестэд оруулсан. |
+| AI2 `test_total_score_all_field_boundaries[lab-50]` | `calc.py:62` — `lab > 50` шалгалт | Код буруу: lab=50 нь зөвшөөрөгдөх 0-40 мужийн гадна. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; field-by-field шалгалтаар баримтжуулсан. |
 
 Эдгээр улаан (XFAIL) шалгалт нь AI буруу зөвлөгөө өгснийг нотлохгүй. Эдгээр нь `calc.py`-ийн хэрэгжүүлэлт docstring спецификацитай зөрж байгааг нотолно. AI-ийн буруу санал гэж бүртгэхийн тулд тухайн шинэ AI run-ийн raw response доторх яг буруу мөрийг эшилж, түүнд харгалзах тест болон бодит pytest үр дүнг холбох шаардлагатай.
 
