@@ -50,10 +50,6 @@ F.CSA313-lab13/
     ├── pytest-ai1-after.txt
     ├── pytest-ai2-before.txt
     ├── pytest-ai2-after.txt
-    ├── pytest-ai1-before.txt
-    ├── pytest-ai1-after.txt
-    ├── pytest-ai2-before.txt
-    ├── pytest-ai2-after.txt
     ├── full-pytest.txt
     ├── coverage-final.txt
     ├── coverage-final.json
@@ -85,8 +81,6 @@ Suite бүрийг тусад нь ажиллуулах:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests_pynguin -v
 .\.venv\Scripts\python.exe -m pytest tests_hypothesis -v
-.\.venv\Scripts\python.exe -m pytest tests_ai1 -v
-.\.venv\Scripts\python.exe -m pytest tests_ai2 -v
 .\.venv\Scripts\python.exe -m pytest tests_ai1/test_calc.py -v -rxX
 .\.venv\Scripts\python.exe -m pytest tests_ai2/test_calc.py -v -rxX
 ```
@@ -103,7 +97,6 @@ Coverage тайлан үүсгэх жишээ:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2 --cov=calc --cov-branch --cov-report=term --cov-report=json:results/coverage-final.json
-```
 ```
 
 Coverage-ийн одоогийн хадгалсан хэмжилтүүд Python-ийн өөр өөр орчинд хийгдсэн тул шинэ орчинд дахин ажиллуулахад тоон үр дүн бага зэрэг өөр байж болно. Хуучин log-ийг шинэ run-ийн үр дүн мэтээр тайлбарлаж болохгүй.
