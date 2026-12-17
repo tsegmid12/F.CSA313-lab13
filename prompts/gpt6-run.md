@@ -3,7 +3,7 @@
 - Provider/product: OpenAI ChatGPT
 - Model: GPT-6
 - Run date: 2026-12-17
-- Run environment for verification: Python 3.13.5, pytest 9.0.2
+- Run environment for verification: Python 3.14.3, pytest 8.4.2 (from `results/ai-gpt6-run.txt`)
 - Provenance: generated in this ChatGPT conversation; this record describes this run only.
 
 ## Exact task prompt
@@ -12,12 +12,18 @@ Using the supplied `calc.py` source and its module docstring as the specificatio
 
 ## Generated response
 
-The generated pytest package is stored verbatim as `tests_ai_gpt6/test_spec_contracts.py`. It contains boundary partitions, invalid-input checks, scholarship decision-table cases, GPA contract checks, and strict expected-failure tests for lab values 41 and 50 because the docstring specifies a maximum of 40 while the current implementation accepts values through 50.
+The generated pytest package is stored as `tests_ai_gpt6/test_spec_contracts.py`. It contains boundary partitions, invalid-input checks, scholarship decision-table cases, GPA contract checks, and strict expected-failure tests for lab values 41 and 50 because the docstring specifies a maximum of 40 while the current implementation accepts values through 50.
 
 ## Verification
 
 Command: `python -m pytest -q tests_ai_gpt6`
 
-Result: `32 passed, 2 xfailed`
+Saved result in `results/ai-gpt6-run.txt`:
+- 34 tests collected
+- 32 passed
+- 2 xfailed
+- 0 failed
+- Python 3.14.3
+- pytest 8.4.2
 
-The two XFAIL cases are expected evidence of the existing `calc.py` defect; they do not indicate AI-generated incorrect advice. The Claude run has not been performed or attributed in this record.
+The two XFAIL cases are expected evidence of the existing `calc.py` defect; they do not indicate AI-generated incorrect advice.

@@ -1,131 +1,209 @@
 # Лаб 13: Автомат тест үүсгэлт
 
-**Овог нэр:** Э.Цэгмид
-
+**Овог нэр:** Э.Цэгмид  
 **Оюутны код:** B232270107
 
-**Python:** 
+## Төслийн зорилго
+
+`calc.py` модулийн дөрвөн функцийг модуль docstring-д заасан спецификацийн дагуу автомат тестээр шалгана.
+
+- `letter_grade(score)`
+- `gpa(scores)`
+- `scholarship(gpa_val, credits, has_violation)`
+- `total_score(att, lab, quiz1, quiz2, exam)`
+
+**Чухал:** `calc.py`-г зориудаар өөрчлөхгүй. Түүний `total_score` функцэд байгаа lab онооны дээд хязгаарын алдаа нь тестээр илрүүлэх ёстой defect юм.
+
+## Файлын бүтэц
 
 ```text
-Historical test artifacts: Python 3.12.10
-Fresh-environment verification: Python 3.14.3
+F.CSA313-lab13/
+├── calc.py
+├── requirements.txt
+├── pyproject.toml
+├── covpct.py
+├── README.md
+├── prompts/
+│   ├── ai1.md
+│   ├── ai2.md
+│   ├── claude-run.md
+│   └── gpt6-run.md
+├── tests_pynguin/
+│   └── test_calc.py
+├── tests_hypothesis/
+│   └── test_properties.py
+├── tests_ai1/
+│   └── test_boundary_contracts.py
+├── tests_ai2/
+│   └── test_spec_and_missing_branches.py
+├── tests_ai_gpt6/
+│   └── test_spec_contracts.py
+├── tests_ai_claude/
+│   └── calc.py
+└── results/
+    ├── pynguin-run.txt
+    ├── pytest-pynguin.txt
+    ├── pytest-hypothesis.txt
+    ├── hypothesis-bug.txt
+    ├── ai-gpt6-run.txt
+    ├── ai-claude-run.txt
+    ├── pytest-ai1-before.txt
+    ├── pytest-ai1-after.txt
+    ├── pytest-ai2-before.txt
+    ├── pytest-ai2-after.txt
+    ├── full-pytest.txt
+    └── coverage JSON болон хувь тооцоолсон тайлангууд
 ```
 
-**pip freeze | grep -iE "copilot|openai|pynguin|hypothesis|pytest|mutmut":**
-
-```text
-hypothesis==6.173.4
-microsoft-copilot-sdk==2.0.13
-mutmut==3.10.0
-openai==3.69.1
-pynguin==0.48.0
-pytest==8.4.2
-pytest-cov==7.1.0
-```
+> Claude-ийн тестийн файл анхны run-ийн нотолгоотой ижил замтай байлгахын тулд `tests_ai_claude/calc.py` нэрээр хадгалагдсан. Иймээс уг файлыг pytest-д directory discovery-оор бус, яг файлын замаар зааж ажиллуулна.
 
 ## Шинэ орчинд ажиллуулах
 
 Windows PowerShell:
 
 ```powershell
-py -3.12 -m venv .venv
+py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2
 ```
 
-Хамрах хүрээний JSON болон тайланг шинэчлэхийн тулд suite бүрийг тусад нь ажиллуулна:
+Бүх тестийн багцыг ажиллуулах:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2 tests_ai_gpt6 tests_ai_claude/calc.py -v
+```
+
+Suite бүрийг тусад нь ажиллуулах:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests_pynguin -v
+.\.venv\Scripts\python.exe -m pytest tests_hypothesis -v
+.\.venv\Scripts\python.exe -m pytest tests_ai1 -v
+.\.venv\Scripts\python.exe -m pytest tests_ai2 -v
+.\.venv\Scripts\python.exe -m pytest tests_ai_gpt6 -v
+.\.venv\Scripts\python.exe -m pytest tests_ai_claude/calc.py -v -rxX
+```
+
+Coverage тайлан үүсгэх жишээ:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests_pynguin --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-pynguin.json
 .\.venv\Scripts\python.exe -m pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-hypothesis.json
-.\.venv\Scripts\python.exe -m pytest tests_ai1 --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-ai1-after.json
-.\.venv\Scripts\python.exe -m pytest tests_ai2 --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-ai2-after.json
-.\.venv\Scripts\python.exe covpct.py results/cov-pynguin.json
-.\.venv\Scripts\python.exe covpct.py results/cov-hypothesis.json
-.\.venv\Scripts\python.exe covpct.py results/cov-ai1-before.json
-.\.venv\Scripts\python.exe covpct.py results/cov-ai1-after.json
-.\.venv\Scripts\python.exe covpct.py results/cov-ai2-before.json
-.\.venv\Scripts\python.exe covpct.py results/cov-ai2-after.json
+.\.venv\Scripts\python.exe -m pytest tests_ai_gpt6 --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-gpt6.json
+.\.venv\Scripts\python.exe -m pytest tests_ai_claude/calc.py --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-claude.json
 ```
 
-## AI тестийн багцын нотолгооны төлөв
+Coverage-ийн одоогийн хадгалсан хэмжилтүүд Python-ийн өөр өөр орчинд хийгдсэн тул шинэ орчинд дахин ажиллуулахад тоон үр дүн бага зэрэг өөр байж болно. Хуучин log-ийг шинэ run-ийн үр дүн мэтээр тайлбарлаж болохгүй.
 
-Одоогоор `tests_ai1/` болон `tests_ai2/` доторх тестүүдийн эх үүсвэрийг батлах raw AI response, provider-ийн run log, эсвэл SDK capture хадгалагдаагүй. Иймээс эдгээрийг хоёр өөр AI бодитоор үүсгэсэн гэж тайлагнах боломжгүй. `prompts/ai1.md` болон `prompts/ai2.md` нь өмнөх туршилтын retrospective тэмдэглэл бөгөөд яг тухайн үед илгээсэн prompt, provider, model, огнооны баталгаатай transcript биш. Тэдгээрт бичсэн tool/model attribution-ийг нотолгоо гэж үзэхгүй.
+## Хэсэг A — Pynguin
 
-Шинэ бодит AI run бүрт тухайн AI-д илгээсэн prompt-ийг яг хэвээр, AI бүтээгдэхүүн/provider, model-ийн бүрэн нэр ба хувилбар (харагдахгүй бол `Not exposed`), run огноо/цаг, raw response болон үүсгэсэн тестийн файлыг хамтад нь хадгална. Баталгаагүй хуучин тестүүдийн provenance-ийг нөхөж зохиохгүй. Хоёр өөр AI-ийн шинэ run бүрэн бүртгэгдтэл rubric-ийн хоёр-AI шаардлага `NOT VERIFIED` хэвээр байна.
+Pynguin-ийн үүсгэсэн тест: `tests_pynguin/test_calc.py`.
 
-## Шинэ AI run: ChatGPT GPT-6
+Хадгалсан pytest үр дүн:
 
-2026-12-17-нд ChatGPT GPT-6-аар шинэ тестийн багц үүсгэж, `tests_ai_gpt6/test_spec_contracts.py` файлд хадгалсан. Яг ашигласан даалгавар болон run-ийн provenance: `prompts/gpt6-run.md`; бодит pytest гаралт: `results/ai-gpt6-run.txt`.
+- 27 тест цуглуулсан.
+- 26 passed, 1 xfailed.
+- Line coverage: 97.4%.
+- Branch coverage: 96.7%.
 
-Локал шалгалт Python 3.13.5, pytest 9.0.2 орчинд `python -m pytest -q tests_ai_gpt6` командаар ажиллаж `32 passed, 2 xfailed` үр дүн өгсөн. Хоёр XFAIL нь docstring-ийн lab дээд хязгаар 40 гэсэн шаардлага болон хэрэгжүүлэлтийн 50 хүртэл зөвшөөрдөг нөхцөлийн зөрүүг илрүүлж байна. Код өөрчлөгдөөгүй.
+Pynguin нь одоогийн хэрэгжүүлэлтийн зан төлөвт тулгуурлан тест үүсгэдэг. Өндөр coverage авсан нь спецификацийн бүх алдааг заавал илрүүлнэ гэсэн үг биш. Энэ туршилтаар lab-ийн 40–50 мужийн зөрчлийг илрүүлээгүй.
 
-Энэ бол ChatGPT GPT-6-аар хийсэн баталгаатай шинэ run. Claude (Anthropic)-ийн run хараахан хийгдээгүй тул хоёр өөр AI-ийн харьцуулалт болон rubric-ийн хоёр-AI шаардлага `NOT VERIFIED` хэвээр. Claude-ийн бодит prompt, model/version, raw response, үүсгэсэн тест, pytest гаралт бүртгэгдсэний дараа л хоёр AI-ийн үр дүнг харьцуулна.
+Нотолгоо: `results/pynguin-run.txt`, `results/pytest-pynguin.txt`, `results/cov-pynguin.json`.
 
-## Хэсэг A: Pynguin
+## Хэсэг B — Hypothesis
 
-Pynguin 27 тест үүсгэж ажиллуулав: 26 нь ногоон, 1 нь xfailed.
-`results/pynguin-run.txt` дахь generator log test-case execution timeout diagnostics агуулдаг; дээрх тоо нь үүссэн тестүүдийг pytest-ээр ажиллуулсан хадгалсан үр дүн.
-Үүссэн тестүүдийн дотор `test_3` нь `letter_grade(30)` утгыг "F" гэж regression маягаар хадгалж буйг, `test_11` нь GPA-гийн утгыг `pytest.approx(1.0)` гэж шалгаж буйг ажив.
-Мөн `test_7` нь `letter_grade(90) == "A"` баталгааг тулгаад даруй хойно `gpa(scores=lambda...)` руу дамжуулж xfail болсон; түр зуурын амжилт биш, загварын утга нь ValueError биш өөр exception төрлийг өгөх хандлагыг илэрхийлсэн тул Pynguin автоматаар `xfail(strict=True)` тавьсан.
-Pynguin assertion-ууд нь тухайн боловсролын явцад ажиглагдсан одоогийн зан төлөвийг canonical test болгон тэмдэглэдэг; тэдгээр нь буруу зан төлөвийг автоматаар «зөв» гэж магадлахгүй.
-Pynguin хуурамч алдааг шууд олоогүй боловч төсөөллийн оролт нөхцөлийн урсгалын дагуу lab 41-50-г ширээн дээр үндэслэн шалгаагүй: line/branch хамралт өндөр гарсан ч hidden bug-ыг заавал илрүүлдэг гэсэн үг биш.
+Hypothesis property-based тестүүд: `tests_hypothesis/test_properties.py`.
 
-## Хэсэг B: Hypothesis
+Тестүүд valid/invalid domain, GPA-ийн муж, scholarship-ийн шийдвэрийн нөхцөл, total_score-ийн онооны талбарууд, boundary болон invariant шинжүүдийг шалгана.
 
-Hypothesis-д 7 шинж чанар бичсэн: valid set болон out-of-range domain property, GPA range инвариант, scholarship-ийн шийдвэрийн огноо, total_score-ийн өргөн муж, fixed boundary example, мөн monotonicity шинж багтсан.
-Эдгээр нь output valid set, range/invariant, error contract, decision table, metamorphic property гэсэн дор хаяж дөрвөн төрлийг хамарна.
-Float, integer, list, boolean төрлүүд ашигласан; `@example`-ээр дүнгийн ангилал болон scholarship-ийн шийдвэрийн хилүүдийг тогтмол шалгаж, `total_score`-ийн бүх талбарын invalid утга болон хоосон GPA-ийн гэрээг нэмэлтээр параметржүүлсэн.
-`total_score`-ийн att 0-10, lab 0-40, quiz1/2 0-10, exam 0-30 гэсэн бүх талбарыг `-5`-ээс эхлэх өргөн мужид үүсгэж, алдааны гэрээг шалгахад lab=41-ийн нөхцөл илэрсэн.
-Анхны багасгасан сөрөг жишээ нь `att=0.0, lab=41.0, quiz1=0.0, quiz2=0.0, exam=0.0` байсан. Код lab-ийн утгыг 50 хүртэл зөвшөөрч байгаа тул спецификацийн 40 гэсэн дээд хязгаарыг зөрчсөн.
-Үүнийг `@example(att=10.0, lab=41.0, quiz1=10.0, quiz2=10.0, exam=30.0)`-ээр тогтоож, хүлээгдэж буй алдааны regression тестийг `pytest.raises(ValueError)` assertion-оор шалгадаг болгосон.
-`strict=True` нь bug засагдвал XPASS болж suite улаан болгоно.
+Хадгалсан pytest үр дүн:
 
-## Хэсэг C: AI тестийн баримт ба харьцуулалт
+- 17 тест цуглуулсан.
+- 14 passed, 1 skipped, 2 xfailed.
+- Line coverage: 100.0%.
+- Branch coverage: 100.0%.
 
-`tests_ai1/` болон `tests_ai2/` нь хадгалагдсан тестийн багцууд; `prompts/ai1.md`, `prompts/ai2.md` нь баталгаажсан transcript биш retrospective prompt record. Тестийн assertion-уудыг `calc.py`-ийн docstring specification-тай бие даан тулгасан; лабораторийн хил шалгалт нь санаатай bug-ийг илрүүлэх ёстой тул strict xfail хэвээр. Raw assistant response болон бодит run log байхгүй тул өмнөх тестийг аль AI/provider/model үүсгэсэн гэдгийг батлах боломжгүй. `prompts/ai1.md` болон `prompts/ai2.md` нь retrospective тэмдэглэл бөгөөд AI/provider, model, prompt, run огноог анхны баримтаар баталгаажуулаагүй. Иймээс хоёр өөр AI ашигласан шаардлагыг PASS гэж зарлаагүй.
+Hypothesis нь `total_score`-ийн lab онооны алдааг багасгасан counterexample-ээр илрүүлсэн: lab=41 нь docstring-ийн 0–40 хязгаараас давсан ч implementation зөвшөөрдөг.
 
-| Тест | Алдааны мөр | AI буруу юу, код буруу юу? | Авсан арга хэмжээ |
-|---|---:|---|---|
-| AI1 `test_total_score_lab_boundary[41-True]` | `calc.py:62` — `lab > 50` шалгалт | Код буруу: спецификаци 40 хүртэл зөвшөөрөх ёстой, харин хэрэгжүүлэлт 50 хүртэл зөвшөөрч байна. Тестийн AI гарал үүсэл баталгаагүй. | `xfail(strict=True)` болгож, defect-ийг regression шалгалтаар ил тод тэмдэглэсэн; implementation-ийг өөрчлөөгүй. |
-| AI1 `test_total_score_lab_boundary[50-True]` | `calc.py:62` — `lab > 50` шалгалт | Код буруу: 50 нь спецификацийн 40 дээд хязгаараас давсан ч код хүлээн авна. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; зөвшөөрөгдөх хязгаарын зөрчлийг тэмдэглэсэн. |
-| AI2 `test_total_score_all_field_boundaries[lab-41]` | `calc.py:62` — `lab > 50` шалгалт | Код буруу: lab=41 нь спецификацийн дагуу ValueError өгөх ёстой. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; бүх онооны талбарын boundary тестэд оруулсан. |
-| AI2 `test_total_score_all_field_boundaries[lab-50]` | `calc.py:62` — `lab > 50` шалгалт | Код буруу: lab=50 нь зөвшөөрөгдөх 0-40 мужийн гадна. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; field-by-field шалгалтаар баримтжуулсан. |
+Нотолгоо: `results/hypothesis-bug.txt`, `results/pytest-hypothesis.txt`, `results/cov-hypothesis.json`.
 
-Эдгээр улаан (XFAIL) шалгалт нь AI буруу зөвлөгөө өгснийг нотлохгүй. Эдгээр нь `calc.py`-ийн хэрэгжүүлэлт docstring спецификацитай зөрж байгааг нотолно. AI-ийн буруу санал гэж бүртгэхийн тулд тухайн шинэ AI run-ийн raw response доторх яг буруу мөрийг эшилж, түүнд харгалзах тест болон бодит pytest үр дүнг холбох шаардлагатай.
+## Хэсэг C — Хоёр өөр AI-ийн тест үүсгэлт
 
-Хамрах хүрээний хүснэгтэд JSON-ийн `percent_statements_covered` болон `percent_branches_covered` талбаруудыг ашиглав; эдгээр нь `covpct.py`-ийн `covered_lines / num_statements` болон `covered_branches / num_branches` тооцоотой таарна. AI1 ба AI2-ийн өмнөх/дараах утгууд:
+### AI 1: OpenAI ChatGPT GPT-6
 
-| Suite | Өмнөх Line % | Өмнөх Branch % | Дараах Line % | Дараах Branch % |
+- Model: GPT-6.
+- Run date: 2026-12-17.
+- Тест: `tests_ai_gpt6/test_spec_contracts.py`.
+- Prompt/provenance: `prompts/gpt6-run.md`.
+- Pytest log: `results/ai-gpt6-run.txt`.
+- Орчин: Python 3.14.3, pytest 8.4.2.
+- Үр дүн: 34 тест цуглуулж, 32 passed, 2 xfailed, 0 failed.
+
+Хоёр XFAIL нь lab-ийн дээд хязгаарын defect-ийг шалгана. `prompts/gpt6-run.md` дахь орчны мэдээлэл нь хадгалсан pytest log-той тааруулсан.
+
+### AI 2: Anthropic Claude Sonnet 5.5
+
+- Provider: Anthropic.
+- Model: Claude Sonnet 5.5.
+- Run date/time: 2026-12-17, ойролцоогоор 10:08 (UTC+08:00); хэрэглэгчийн мэдээлсэн хугацаа.
+- Тест: `tests_ai_claude/calc.py`.
+- Prompt/provenance: `prompts/claude-run.md`.
+- Pytest log: `results/ai-claude-run.txt`.
+- Орчин: Python 3.14.3, pytest 8.4.2 (хадгалсан log-оос).
+- Үр дүн: 142 тест цуглуулж, 138 passed, 4 xfailed, 0 failed.
+
+Claude-ийн дөрвөн XFAIL нь lab-ийн 40 гэсэн дээд хязгаар ба implementation-ийн 50 гэсэн хязгаарын зөрчлийг, мөн нийт оноо 100-аас хэтрэх боломжийг шалгана. Prompt болон тестийн artifact хадгалагдсан. Raw assistant response тусдаа файл хэлбэрээр архивлагдаагүй тул `tests_ai_claude/calc.py`-г үүсгэсэн кодын artifact гэж үзэх бөгөөд хадгалагдаагүй transcript-ийг зохиомлоор нөхөөгүй.
+
+### AI-ийн үр дүнгийн харьцуулалт
+
+| Үзүүлэлт | GPT-6 | Claude Sonnet 5.5 |
+|---|---:|---:|
+| Цуглуулсан тест | 34 | 142 |
+| Passed | 32 | 138 |
+| Xfailed | 2 | 4 |
+| Failed | 0 | 0 |
+| Илрүүлсэн нийтлэг defect | lab 40/50 зөрүү | lab 40/50 зөрүү |
+| Coverage | Шинэ run-ийн JSON одоогоор хадгалагдаагүй | Шинэ run-ийн JSON одоогоор хадгалагдаагүй |
+
+Тестийн тоо олон байх нь дангаараа тестийн чанар өндөр гэсэн үг биш. Хоёр багцын assertion-уудыг docstring спецификацитай тулгаж, XFAIL шалтгааныг шалгах хэрэгтэй. GPT-6 болон Claude-ийн coverage JSON одоогоор байхгүй тул тэдгээрийн line/branch coverage-ийг хооронд нь тоогоор харьцуулаагүй.
+
+### Өмнөх AI1/AI2 багцын coverage туршилт
+
+`tests_ai1/` болон `tests_ai2/` нь өмнөх coverage-before/after туршилтад ашигласан тестийн багцууд. `prompts/ai1.md`, `prompts/ai2.md` нь retrospective тэмдэглэл бөгөөд эх prompt/raw response болон provider/model attribution баталгаажаагүй. Иймээс эдгээрийг GPT-6, Claude-ийн баталгаатай run гэж тооцохгүй. Харин хадгалагдсан coverage хэмжилтийг дараах байдлаар тайлагнана.
+
+| Suite | Өмнөх line % | Дараах line % | Өмнөх branch % | Дараах branch % |
 |---|---:|---:|---:|---:|
-| AI1 | 38.5 | 23.3 | 89.7 | 86.7 |
-| AI2 | 84.6 | 83.3 | 94.9 | 93.3 |
+| AI1 legacy | 38.5 | 89.7 | 23.3 | 86.7 |
+| AI2 legacy | 84.6 | 94.9 | 83.3 | 93.3 |
 
-Hypothesis-ийн нэмсэн тогтмол decision/field хил шалгалтын дараах одоогийн JSON coverage 100.0% line, 100.0% branch; өмнөх 97.4%/96.7% JSON-ийг шинэ хэмжилтээр сольсон.
+Эдгээр хувь нь `results/cov-ai1-before.json`, `cov-ai1-after.json`, `cov-ai2-before.json`, `cov-ai2-after.json` файлуудын хэмжилттэй таарна. AI1/AI2-ийн хуучин suite-ийн үр дүн нь GPT-6/Claude-ийн шинэ run-үүдийн coverage биш юм.
 
-## Нэгдсэн харьцуулалт
+## Илэрсэн defect ба тестийн тайлбар
 
-Coverage-ийн утгуудыг тухайн аргын `results/cov-*.json` файлын `percent_statements_covered` болон `percent_branches_covered` талбараас авсан. Өмнөх README хүснэгтийн Hypothesis 84.6%/80.0% нь тухайн үеийн JSON-той таарахгүй, JSON 97.4%/96.7% гэж зааж байсан тул залруулсан. Энэ аудитад нэмсэн explicit field/decision boundaries-ийн дараах одоогийн JSON coverage 100.0%/100.0% болсон.
+**D1 — `total_score` функцийн lab дээд хязгаарын алдаа**
 
-| Арга | Line % | Branch % | Нуугдсан алдааг олсон уу? |
-|---|---:|---:|---|
-| Pynguin | 97.4 | 96.7 | Үгүй |
-| Hypothesis | 100.0 | 100.0 | Тийм |
-| AI1 (boundary-focused suite; package attribution unverified) | 89.7 | 86.7 | Тийм |
-| AI2 (decision-table suite; AI attribution unverified) | 94.9 | 93.3 | Тийм |
+- Спецификаци: lab оноо 0–40.
+- Implementation: `if lab < 0 or lab > 50` гэж шалгадаг.
+- Үр дагавар: 40-өөс их, 50 хүртэлх lab оноог буруу зөвшөөрнө.
+- Жишээ: `total_score(10, 50, 10, 10, 30)` нь 110 буцаана.
+- Зөв хүлээгдэж буй үйлдэл: lab 40-өөс их үед `ValueError` шидэх.
+- Авсан арга хэмжээ: `calc.py`-г өөрчлөөгүй; defect илрүүлэх тестүүдийг `xfail(strict=True)`-ээр тэмдэглэсэн.
 
-Нэгдсэн pytest-ийн цэвэр Python 3.14.3 орчин дахь хамгийн сүүлийн баталгаажуулалт: `83 passed, 1 skipped, 7 xfailed`; suite бүрийн өмнөх хадгалсан гаралт `results/` дотор байна. Эдгээр нь тестийн багцуудыг шалгасны нотолгоо болохоос AI package-аар тест үүсгэсэн нотолгоо биш.
+XFAIL нь AI буруу зөвлөгөө өгсөн гэсэн нотолгоо биш. Энэ нь тестийн хүлээлт ба бодит implementation-ийн зөрүүг ил тод харуулж байгаа хэрэг. Одоогийн хадгалсан AI run-үүдээс AI-ийн буруу санал гэж нотлогдсон тусдаа жишээ бүртгэгдээгүй.
+
+## Нэгдсэн туршилтын төлөв
+
+`results/full-pytest.txt` нь GPT-6 болон Claude-ийн шинэ тестүүдийг нэмэхээс өмнөх хуучин нэгдсэн run юм:
+
+- 91 тест цуглуулсан.
+- 83 passed, 1 skipped, 7 xfailed.
+
+Энэ log-ийг шинэ бүх suite-ийн эцсийн баталгаажуулалт гэж үзэхгүй. Шинэ бүх багцыг нэг дор шалгахын тулд дээрх **Бүх тестийн багцыг ажиллуулах** командыг ажиллуулж, шинэ output-ийг `results/full-pytest.txt` болгон хадгална. Одоогоор GPT-6 ба Claude-ийн үр дүн тус тусдаа хадгалагдсан; тэдгээрийг хамтад нь ажиллуулсан шинэ log байхгүй.
 
 ## Дүгнэлт
 
-1. Pynguin 27 тестийн 26-г амжилттай, нэгийг xfail болгосон бөгөөд 97.4% line ба 96.7% branch coverage авсан ч lab-ийн алдааг илрүүлээгүй.
-2. Hypothesis-ийн долоон property болон explicit boundary cases нь float, int, list, bool утгуудыг хамарч, lab=41 гэсэн багасгасан сөрөг жишээг илрүүлсэн.
-3. Спецификаци lab-ийн дээд хязгаарыг 40 гэж заадаг бол зориудаар өөрчлөхгүй үлдээсэн `calc.py` 50 хүртэл хүлээн авдаг.
-4. Lab-ийн regression шалгалтууд `pytest.raises(ValueError)` болон `xfail(strict=True)` ашиглан энэ зөрчлийг арилгалгүйгээр ил тод хадгалсан.
-5. AI1 ба AI2 тестийн багцуудыг спецификацитай бие даан тулгасан боловч тэдгээрийн үүсгэгч package/model-ийг raw response байхгүйгээс баталж чадахгүй.
-6. AI1-ийн coverage 38.5%/23.3%-аас 89.7%/86.7%, AI2-ийн coverage 84.6%/83.3%-аас 94.9%/93.3% болсон.
-7. Lab-ийн алдаа нь кодын бодит defect бөгөөд үүнийг AI-аас гарсан буруу санал гэж үзэх нотолгоо одоогоор алга.
-8. Pynguin нь уламжлалт генераторын аргаар executable test case үүсгэдэг; Hypothesis нь property болон strategy-д тулгуурлан олон оролт үүсгэж, зөрчлийг багасгасан counterexample болгон харуулдаг. Энэ лабораторид Hypothesis lab=41 зөрчлийг илрүүлсэн.
-9. AI-гаар үүсгэсэн тестийн багцууд coverage болон decision/boundary шалгалтаар нэмэлт үнэ цэн өгсөн боловч хадгалагдсан provenance байхгүй тул хоёр өөр AI ашигласан, эсвэл AI буруу зөвлөгөө өгсөн гэж дүгнэх боломжгүй. Иймд аргуудын бодит ялгаа нь тест үүсгэх стратеги, илрүүлсэн зөрчил, хамрах хүрээ; AI-ийн нэр/загварын харьцуулалт биш.
-
-
+1. Pynguin 97.4% line, 96.7% branch coverage авсан ч lab-ийн 40–50 мужийн defect-ийг илрүүлээгүй.
+2. Hypothesis property-based generation болон counterexample shrinking ашиглан lab=41 зөрчлийг илрүүлсэн.
+3. GPT-6 болон Claude Sonnet 5.5-аар тус тусдаа тест үүсгэж ажиллуулсан; хоёр run хоёулаа 0 failed бөгөөд мэдэгдэж буй defect-ийг strict XFAIL хэлбэрээр ил болгосон.
+4. Claude-ийн тестийн тоо GPT-6-аас их боловч тестийн тоо нь дангаараа чанарын хэмжүүр биш. Assertion-ийн спецификацитай нийцэл, boundary coverage, decision coverage, mutation үр дүнг хамтад нь үнэлэх шаардлагатай.
+5. `calc.py` өөрчлөгдөөгүй үлдсэн. Тестийн зорилго нь implementation-ийг засах бус, спецификацийн зөрчлийг баримтжуулж илрүүлэх юм.
+6. AI1/AI2 legacy suite-ийн coverage-before/after хэмжилт хадгалагдсан боловч тэдгээрийн AI provider/model provenance баталгаажаагүй тул хоёр AI-ийн шаардлагыг хангах нотолгоонд тооцоогүй.

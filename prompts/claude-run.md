@@ -1,10 +1,14 @@
-Claude test-generation run
+# Claude Sonnet 5.5 — test-generation run
+
 - Provider/product: Anthropic Claude
-- Model: Not specified in the supplied Claude response
-- Run date: Not specified in the supplied Claude response
-- Run environment for verification: Not specified in the supplied Claude response
-- Provenance: Based on the Claude response supplied in this ChatGPT conversation. The execution result below is reported by Claude and has not been independently reproduced in this record.
-Exact task prompt
+- Model: Claude Sonnet 5.5 (user-confirmed)
+- Run date: 2026-12-17
+- Approximate run time: 10:08, UTC+08:00 (inferred from the user's statement "1 hour ago" at approximately 11:08 local time; not an exact timestamp)
+- Verification environment: Python 3.14.3, pytest 8.4.2 (from the saved pytest output)
+- Provenance: The user confirmed the model and approximate generation time in this conversation. The saved test artifact and pytest output are retained in the repository. The raw assistant response is not separately archived.
+
+## Exact task prompt
+
 Lab 13 — AI Test Generation Task
 
 You are a Software Quality Assurance engineer.
@@ -22,6 +26,7 @@ Generate a complete, independent pytest test package covering:
 4. Decision-table tests for scholarship conditions.
 5. Exception-contract tests.
 6. Property or invariant tests where appropriate.
+
 Important requirements:
 - Do not modify calc.py.
 - Do not assume the implementation is correct.
@@ -30,37 +35,43 @@ Important requirements:
 - Do not invent execution results.
 - Produce executable Python pytest code.
 - Include meaningful test names and clear assertions.
+
 Return:
 1. The complete test file.
 2. A brief explanation of the test design.
 3. Any defects discovered in calc.py.
 4. The exact pytest command to execute the tests.
-Generated response
-Claude reported that the complete test suite was provided as test_calc.py. The suite uses the module docstring as its specification and includes independent reference functions (spec_letter and spec_scholarship), deterministic test grids, functional tests, boundary tests, invalid-input tests, scholarship decision-table tests, exception-contract tests, and property/invariant tests.
 
-The supplied response described coverage for all four functions:
-- letter_grade
-- gpa
-- scholarship
-- total_score
-Defect reported
-D1: total_score lab upper-bound mismatch
-- The module docstring specifies a lab-score range of 0–40.
-- Claude reported that the implementation checks lab > 50, despite the error message stating 0–40.
-- Consequently, lab values from 40.01 through 50 are accepted contrary to the specification.
-- Claude also reported that total_score(10, 50, 10, 10, 30) returns 110, exceeding the specified total-score maximum of 100.
-- Suggested implementation correction: change lab > 50 to lab > 40. The implementation itself must remain unchanged for this testing task.
-Claude reported four strict expected-failure tests for this mismatch:
-- test_lab_just_above_40_rejected
-- test_lab_41_rejected
-- test_lab_50_rejected
-- test_result_never_exceeds_100_for_any_accepted_input
-Claude reported no specification/implementation mismatch in letter_grade, gpa, or scholarship, while noting that other defects may remain undiscovered.
-Verification
-Command reported by Claude:
-python -m pytest test_calc.py -v -rxX
-Result reported by Claude:
-138 passed, 4 xfailed, 0 failed
-The four XFAIL cases are the D1 tests listed above.
+## Generated test artifact
 
-Verification note: These execution results are transcribed from Claude's supplied response. The model/version, execution date, Python version, pytest version, and raw terminal output were not included in that response. Therefore, this file records the result as Claude-reported; it does not independently certify the execution environment or reproduce the run.
+The preserved test artifact is `tests_ai_claude/calc.py`. It contains independent specification helpers, functional tests, boundary tests, invalid-input tests, scholarship decision-table cases, exception-contract tests, and property/invariant checks.
+
+## Defect reported
+
+D1: `total_score` lab upper-bound mismatch.
+- The module docstring specifies lab score 0–40.
+- The implementation checks `lab > 50`.
+- Values above 40 and up to 50 are therefore accepted contrary to the specification.
+- `total_score(10, 50, 10, 10, 30)` returns 110.
+- The implementation was intentionally left unchanged.
+
+The strict expected-failure tests are:
+- `test_lab_just_above_40_rejected`
+- `test_lab_41_rejected`
+- `test_lab_50_rejected`
+- `test_result_never_exceeds_100_for_any_accepted_input`
+
+## Verification
+
+Command recorded in the run:
+`python -m pytest tests_ai_claude/calc.py -v -rxX`
+
+Saved result in `results/ai-claude-run.txt`:
+- 142 tests collected
+- 138 passed
+- 4 xfailed
+- 0 failed
+- Python 3.14.3
+- pytest 8.4.2
+
+The test result is preserved as the saved run output; this record does not claim an additional independent execution by the current editing session.
