@@ -20,4 +20,4 @@ Command: `python -m pytest tests_ai1/test_calc.py -v -rxX`
 
 Result: `32 passed, 2 xfailed`
 
-The two XFAIL cases are expected evidence of the existing `calc.py` defect; they do not indicate AI-generated incorrect advice. The separate Claude run is documented in `prompts/ai2.md` and its verification output is saved in `results/pytest-ai2-after.txt`.
+The two XFAIL cases are expected evidence of the existing `test_calc.py` defect; they do not indicate AI-generated incorrect advice. The separate Claude run is documented in `prompts/ai2.md` and its verification output is saved in `results/pytest-ai2-after.txt`.
