@@ -1,13 +1,48 @@
-GPT-6 generated test package verification
-Date: 2026-12-17
-Environment: Python 3.13.5; pytest 9.0.2
-Command: python -m pytest -q tests_ai_gpt6
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-8.4.2, pluggy-1.7.0 -- C:\4A\F.CSA313-lab13\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\4A\F.CSA313-lab13
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.173.4, platformdirs-4.15.1, cov-7.1.0
+collecting ... collected 34 items
 
-................................xx                                       [100%]
-32 passed, 2 xfailed in 0.13s
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[0-F] PASSED [  2%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[59.99-F] PASSED [  5%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[60-D] PASSED [  8%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[69.99-D] PASSED [ 11%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[70-C] PASSED [ 14%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[79.99-C] PASSED [ 17%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[80-B] PASSED [ 20%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[89.99-B] PASSED [ 23%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[90-A] PASSED [ 26%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_partition_boundaries[100-A] PASSED [ 29%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_rejects_out_of_range[-0.01] PASSED [ 32%]
+tests_ai_gpt6/test_spec_contracts.py::test_letter_grade_rejects_out_of_range[100.01] PASSED [ 35%]
+tests_ai_gpt6/test_spec_contracts.py::test_gpa_average_and_empty_contract PASSED [ 38%]
+tests_ai_gpt6/test_spec_contracts.py::test_gpa_rejects_invalid_member PASSED [ 41%]
+tests_ai_gpt6/test_spec_contracts.py::test_scholarship_decision_boundaries[3.8-15-False-100] PASSED [ 44%]
+tests_ai_gpt6/test_spec_contracts.py::test_scholarship_decision_boundaries[3.4-12-False-70] PASSED [ 47%]
+tests_ai_gpt6/test_spec_contracts.py::test_scholarship_decision_boundaries[3.0-1-False-50] PASSED [ 50%]
+tests_ai_gpt6/test_spec_contracts.py::test_scholarship_decision_boundaries[2.99-20-False-0] PASSED [ 52%]
+tests_ai_gpt6/test_spec_contracts.py::test_scholarship_decision_boundaries[4.0-20-True-0] PASSED [ 55%]
+tests_ai_gpt6/test_spec_contracts.py::test_scholarship_rejects_invalid_inputs[-0.01-15] PASSED [ 58%]
+tests_ai_gpt6/test_spec_contracts.py::test_scholarship_rejects_invalid_inputs[4.01-15] PASSED [ 61%]
+tests_ai_gpt6/test_spec_contracts.py::test_scholarship_rejects_invalid_inputs[3.5--1] PASSED [ 64%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_valid_minimum_and_maximum PASSED [ 67%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_each_invalid_component[att--0.01] PASSED [ 70%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_each_invalid_component[att-10.01] PASSED [ 73%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_each_invalid_component[lab--0.01] PASSED [ 76%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_each_invalid_component[quiz1--0.01] PASSED [ 79%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_each_invalid_component[quiz1-10.01] PASSED [ 82%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_each_invalid_component[quiz2--0.01] PASSED [ 85%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_each_invalid_component[quiz2-10.01] PASSED [ 88%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_each_invalid_component[exam--0.01] PASSED [ 91%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_each_invalid_component[exam-30.01] PASSED [ 94%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_lab_above_specification[41] XFAIL [ 97%]
+tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_lab_above_specification[50] XFAIL [100%]
 
-Interpretation:
-- 32 tests passed.
-- 2 strict xfail cases expose the documented lab maximum mismatch (specification: 40; implementation: accepts through 50).
-- No implementation changes were made.
-- This run is attributed to ChatGPT GPT-6. No Claude run is recorded.
+=========================== short test summary info ===========================
+XFAIL tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_lab_above_specification[41] - Spec says lab maximum is 40; current calc.py accepts 41
+XFAIL tests_ai_gpt6/test_spec_contracts.py::test_total_score_rejects_lab_above_specification[50] - Spec says lab maximum is 40; current calc.py accepts 50
+======================== 32 passed, 2 xfailed in 0.33s ========================
