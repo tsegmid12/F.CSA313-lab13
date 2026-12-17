@@ -5,7 +5,7 @@
 - Run date: 2026-12-17
 - Approximate run time: 10:08, UTC+08:00 
 - Verification environment: Python 3.14.3, pytest 8.4.2 (from the saved pytest output)
-- Provenance: The user confirmed the model and approximate generation time in this conversation. The saved test artifact and pytest output are retained in the repository. The raw assistant response is not separately archived.
+- Provenance: The user confirmed the model and approximate generation time in this conversation. A user-pasted copy of the response is now preserved at `evidence/ai2/claude-response.md`, alongside the generated test artifact and pytest output. This is not a direct Claude.ai export; the excerpt itself does not independently show the model name, timestamp, or original prompt. Do not treat it as a complete or independently authenticated transcript.
 
 ## Exact task prompt
 
