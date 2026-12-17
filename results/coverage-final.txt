@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\4A\F.CSA313-lab13
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.173.4, platformdirs-4.15.1, cov-7.1.0
+collected 220 items
+
+tests_pynguin\test_calc.py .......x...................                   [ 12%]
+tests_hypothesis\test_properties.py ....xxs..........                    [ 20%]
+tests_ai1\test_calc.py ................................xx                [ 35%]
+tests_ai2\test_calc.py ................................................. [ 57%]
+...................................................................xxx.. [ 90%]
+.............x.......                                                    [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.3-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover
+-------------------------------------------
+calc.py      39      0     30      0   100%
+-------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/coverage-final.json
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-17--c0c765d8.patch` to add failing test cases to your code.
+================== 210 passed, 1 skipped, 9 xfailed in 6.76s ==================

@@ -33,20 +33,14 @@ F.CSA313-lab13/
 ├── prompts/
 │   ├── ai1.md
 │   ├── ai2.md
-│   ├── claude-run.md
-│   └── gpt6-run.md
 ├── tests_pynguin/
 │   └── test_calc.py
 ├── tests_hypothesis/
 │   └── test_properties.py
 ├── tests_ai1/
-│   └── test_boundary_contracts.py
+│   └── test_calc.py
 ├── tests_ai2/
-│   └── test_spec_and_missing_branches.py
-├── tests_ai_gpt6/
-│   └── test_spec_contracts.py
-├── tests_ai_claude/
-│   └── calc.py
+│   └── test_calc.py
 └── results/
     ├── pynguin-run.txt
     ├── pytest-pynguin.txt
@@ -61,8 +55,6 @@ F.CSA313-lab13/
     ├── full-pytest.txt
     └── coverage JSON болон хувь тооцоолсон тайлангууд
 ```
-
-> Claude-ийн тестийн файл анхны run-ийн нотолгоотой ижил замтай байлгахын тулд `tests_ai2/test_calc.py` нэрээр хадгалагдсан. Иймээс уг файлыг pytest-д directory discovery-оор бус, яг файлын замаар зааж ажиллуулна.
 
 ## Шинэ орчинд ажиллуулах
 
