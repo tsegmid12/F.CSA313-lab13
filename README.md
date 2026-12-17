@@ -92,6 +92,7 @@ Coverage тайлан үүсгэх жишээ:
 .\.venv\Scripts\python.exe -m pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-hypothesis.json
 .\.venv\Scripts\python.exe -m pytest tests_ai1/test_calc.py --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-ai1.json
 .\.venv\Scripts\python.exe -m pytest tests_ai2/test_calc.py --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-ai2.json
+```
 
 Бүх дөрвөн suite-ийн нэгдсэн coverage:
 
