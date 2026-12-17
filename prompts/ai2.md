@@ -3,7 +3,7 @@
 - Provider/product: Anthropic Claude (claude.ai)
 - Model: Claude Sonnet 5.5
 - Run date: 2026-12-17
-- Run environment for verification: Python 3.14.3, pytest 8.4.2
+- Run environment for verification: Python 3.14.3, pytest-8.4.2
 - Provenance: generated in this Claude conversation; this record describes this run only.
 
 ## Exact task prompt
@@ -42,12 +42,8 @@ No mismatch was found in `letter_grade`, `gpa` or `scholarship`.
 
 ## Verification
 
-## Verification
-
 Command: `python -m pytest tests_ai2/test_calc.py -v -rxX`
 
-Result: `138 passed, 4 xfailed`
+Result (in the Claude run environment): `138 passed, 4 xfailed`
 
-Environment: Windows, Python 3.14.3, pytest 8.4.2.
-
-The four XFAIL cases expose the existing D1 specification/implementation mismatch.
+The four XFAIL cases are expected evidence of the existing `calc.py` defect D1; they do not indicate incorrect AI-generated tests. The separate GPT-6 run is documented in `prompts/ai1.md`.

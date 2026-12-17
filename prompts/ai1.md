@@ -3,7 +3,7 @@
 - Provider/product: OpenAI ChatGPT
 - Model: GPT-6
 - Run date: 2026-12-17
-- Run environment for verification: Python 3.14.3, pytest 8.4.2
+- Run environment for verification: Python 3.14.3, pytest-8.4.2
 - Provenance: generated in this ChatGPT conversation; this record describes this run only.
 
 ## Exact task prompt
