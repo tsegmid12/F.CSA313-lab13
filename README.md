@@ -75,7 +75,7 @@ Float, integer, list, boolean төрлүүд ашигласан; `@example`-ээ
 
 ## Хэсэг C: AI тестийн баримт ба харьцуулалт
 
-`tests_ai1/` болон `tests_ai2/` нь хадгалагдсан тестийн багцууд; `prompts/ai1.md`, `prompts/ai2.md` нь баталгаажсан transcript биш retrospective prompt record. Тестийн assertion-уудыг `calc.py`-ийн docstring specification-тай бие даан тулгасан; лабораторийн хил шалгалт нь санаатай bug-ийг илрүүлэх ёстой тул strict xfail хэвээр. Raw assistant response болон бодит SDK call-ийн үр дүн байхгүй тул өмнөх тестийг аль package/model үүсгэсэн гэдгийг одоогоор бие даан батлах боломжгүй. AI1-ийн prompt record Copilot SDK гэж тэмдэглэдэг; AI2-ийн record OpenAI Python SDK гэж тэмдэглэсэн ч өмнөх хувилбартаа Copilot run гэж зөрүүтэй тэмдэглэсэн. Иймээс аль аль package-ийн бодит хэрэглээ болон хоёр package-ийн шаардлагын биелэлтийг PASS гэж зарлаагүй.
+`tests_ai1/` болон `tests_ai2/` нь хадгалагдсан тестийн багцууд; `prompts/ai1.md`, `prompts/ai2.md` нь баталгаажсан transcript биш retrospective prompt record. Тестийн assertion-уудыг `calc.py`-ийн docstring specification-тай бие даан тулгасан; лабораторийн хил шалгалт нь санаатай bug-ийг илрүүлэх ёстой тул strict xfail хэвээр. Raw assistant response болон бодит run log байхгүй тул өмнөх тестийг аль AI/provider/model үүсгэсэн гэдгийг батлах боломжгүй. `prompts/ai1.md` болон `prompts/ai2.md` нь retrospective тэмдэглэл бөгөөд AI/provider, model, prompt, run огноог анхны баримтаар баталгаажуулаагүй. Иймээс хоёр өөр AI ашигласан шаардлагыг PASS гэж зарлаагүй.
 
 | Тест | Алдааны мөр | AI буруу юу, код буруу юу? | Авсан арга хэмжээ |
 |---|---:|---|---|
@@ -104,7 +104,7 @@ Coverage-ийн утгуудыг тухайн аргын `results/cov-*.json` ф
 | Pynguin | 97.4 | 96.7 | Үгүй |
 | Hypothesis | 100.0 | 100.0 | Тийм |
 | AI1 (boundary-focused suite; package attribution unverified) | 89.7 | 86.7 | Тийм |
-| AI2 (decision-table suite; package attribution conflicting) | 94.9 | 93.3 | Тийм |
+| AI2 (decision-table suite; AI attribution unverified) | 94.9 | 93.3 | Тийм |
 
 Нэгдсэн pytest-ийн цэвэр Python 3.14.3 орчин дахь хамгийн сүүлийн баталгаажуулалт: `83 passed, 1 skipped, 7 xfailed`; suite бүрийн өмнөх хадгалсан гаралт `results/` дотор байна. Эдгээр нь тестийн багцуудыг шалгасны нотолгоо болохоос AI package-аар тест үүсгэсэн нотолгоо биш.
 
