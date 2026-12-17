@@ -18,18 +18,12 @@
 
 ```text
 F.CSA313-lab13/
-├── .env.example
 ├── .gitignore
 ├── calc.py
 ├── requirements.txt
 ├── pyproject.toml
 ├── covpct.py
 ├── README.md
-├── examples/
-│   ├── check_sdk_evidence.py
-│   ├── run_copilot_sdk.py
-│   ├── run_openai_sdk.py
-│   └── sdk_common.py
 ├── prompts/
 │   ├── ai1.md
 │   ├── ai2.md
@@ -217,11 +211,23 @@ XFAIL тохиолдол бүрийн бүртгэл:
 
 Эдгээр нь Pynguin, Hypothesis, AI1, AI2 багцуудыг хамтад нь ажиллуулсан үр дүн. GPT-6 болон Claude-ийн тус тусын coverage JSON байхгүй хэвээр тул нэгдсэн 100%-ийг тухайн AI бүрийн дан coverage гэж тайлбарлаж болохгүй.
 
+## Аргуудын харьцуулсан дүгнэлт
+
+| Арга | Гол давуу тал | Хязгаарлалт | Энэ төслийн үр дүн |
+|---|---|---|---|
+| Pynguin | Одоогийн кодоос автоматаар олон оролт, зам үүсгэж хурдан coverage нэмэгдүүлнэ. | Кодын бодит зан төлөвийг дагах тул спецификацийн алдааг oracle-гүйгээр илрүүлэхэд сул. | 97.4% line, 96.7% branch coverage; lab-ийн 40/50 defect-ийг бие даан илрүүлээгүй. |
+| Hypothesis | Property/invariant шалгаж, алдаатай оролтын counterexample-ийг багасган харуулна. | Зөв property/oracle-ийг тест зохиогч тодорхойлох шаардлагатай. | lab=41 counterexample-ээр 0–40 спецификацийн зөрчлийг илрүүлсэн. |
+| GPT-6 | Байгалийн хэлний prompt-оос functional, boundary, negative болон decision тест үүсгэнэ. | Үүсгэсэн тестийн oracle, coverage, completeness-ийг тусад нь шалгах шаардлагатай. | 34 тест; 32 passed, 2 xfailed. |
+| Claude Sonnet 5.5 | Илүү өргөн тестийн багц, property/invariant болон exception contract хамруулсан. | Тестийн тоо их байх нь чанарын баталгаа биш; raw response тусдаа архивлагдаагүй. | 142 тест; 138 passed, 4 xfailed. |
+
+**Ерөнхий дүгнэлт:** Pynguin нь coverage нэмэгдүүлэхэд, Hypothesis нь property болон counterexample илрүүлэхэд, харин GPT-6/Claude нь шаардлагаас тестийн санаа болон өргөн шалгалтын багц үүсгэхэд тус тус ашигтай. Эдгээр аргыг дангаар нь бус, docstring-ийг oracle болгосон хүний review болон хамтарсан pytest run-тай хослуулах нь хамгийн найдвартай. Нэгдсэн coverage 100% байгаа нь дөрвөн suite-ийн нийлбэр үр дүн бөгөөд AI бүрийн тусдаа coverage гэж ойлгож болохгүй.
+
 ## Дүгнэлт
 
-1. Pynguin 97.4% line, 96.7% branch coverage авсан ч lab-ийн 40–50 мужийн defect-ийг илрүүлээгүй.
-2. Hypothesis property-based generation болон counterexample shrinking ашиглан lab=41 зөрчлийг илрүүлсэн.
-3. GPT-6 болон Claude Sonnet 5.5-аар тус тусдаа тест үүсгэж ажиллуулсан; хоёр run хоёулаа 0 failed бөгөөд мэдэгдэж буй defect-ийг strict XFAIL хэлбэрээр ил болгосон.
-4. Claude-ийн тестийн тоо GPT-6-аас их боловч тестийн тоо нь дангаараа чанарын хэмжүүр биш. Assertion-ийн спецификацитай нийцэл, boundary coverage, decision coverage, mutation үр дүнг хамтад нь үнэлэх шаардлагатай.
-5. `calc.py` өөрчлөгдөөгүй үлдсэн. Тестийн зорилго нь implementation-ийг засах бус, спецификацийн зөрчлийг баримтжуулж илрүүлэх юм.
-6. AI-ийн зургаан XFAIL тохиолдол бүгд нэг үндсэн implementation defect (lab-ийн 40/50 хязгаар)-тэй холбоотой; AI-ийн буруу санал гэж нотлогдсон тохиолдол байхгүй.
+1. Pynguin нь хамгийн өндөр автоматжуулалтын хурдтай ч одоогийн implementation-ийг дагаснаар lab-ийн 40–50 defect-ийг илрүүлээгүй.
+2. Hypothesis нь зөв тодорхойлсон invariant болон shrinking-ийн тусламжтай lab=41 counterexample гаргасан.
+3. GPT-6 нь 34 тест, Claude Sonnet 5.5 нь 142 тест үүсгэсэн; хоёр багцын хадгалсан run-д failed тест байгаагүй, харин 6 strict XFAIL нь кодын D1 defect-ийг заасан.
+4. Claude илүү олон тест үүсгэсэн боловч тестийн тоогоор чанарыг дангаар дүгнэхгүй; assertion-ийн зөв байдал, boundary/decision coverage болон oracle-той нийцлийг харгалзана.
+5. Дөрвөн suite-ийн нэгдсэн хэмжилт 100% line/branch coverage болсон. Энэ нь тус тусын AI-ийн coverage биш.
+6. `calc.py`-г зориудаар өөрчлөөгүй; илэрсэн D1 defect-ийг тест болон тайланд хадгалсан.
+
