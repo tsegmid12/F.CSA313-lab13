@@ -191,12 +191,12 @@ XFAIL тохиолдол бүрийн бүртгэл:
 
 | AI багц | Тест / параметр | Алдаатай кодын мөр | AI буруу юу, код буруу юу? | Авсан арга хэмжээ |
 |---|---|---|---|---|
-| GPT-6 | `test_total_score_rejects_lab_above_specification[41]` | `calc.py:70` — `lab > 50` | Код буруу: спецификац 0–40 гэж заасан боловч 41-ийг зөвшөөрнө. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
-| GPT-6 | `test_total_score_rejects_lab_above_specification[50]` | `calc.py:70` — `lab > 50` | Код буруу: 50 нь спецификацийн 40 дээд хязгаараас давсан. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
-| Claude Sonnet 5.5 | `test_lab_just_above_40_rejected` (40.01) | `calc.py:70` — `lab > 50` | Код буруу: 40.01-ийг зөвшөөрч байна. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
-| Claude Sonnet 5.5 | `test_lab_41_rejected` (41) | `calc.py:70` — `lab > 50` | Код буруу: 41-ийг зөвшөөрч байна. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
-| Claude Sonnet 5.5 | `test_lab_50_rejected` (50) | `calc.py:70` — `lab > 50` | Код буруу: 50-ийг зөвшөөрч байна. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
-| Claude Sonnet 5.5 | `test_result_never_exceeds_100_for_any_accepted_input` (10, 50, 10, 10, 30) | `calc.py:70` ба `calc.py:75` — буруу хязгаар зөвшөөрснөөр нийлбэр 110 болж байна | Код буруу: зөвшөөрөгдсөн оролтын нийлбэр 100-аас хэтрэх ёсгүй гэсэн спецификац зөрчигдөнө. | `xfail(strict=True)` хэвээр үлдээж, D1-ийн үр дагавар гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
+| GPT-6 | `test_total_score_rejects_lab_above_specification[41]` | `calc.py:62` — `lab > 50` | Код буруу: спецификац 0–40 гэж заасан боловч 41-ийг зөвшөөрнө. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
+| GPT-6 | `test_total_score_rejects_lab_above_specification[50]` | `calc.py:62` — `lab > 50` | Код буруу: 50 нь спецификацийн 40 дээд хязгаараас давсан. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
+| Claude Sonnet 5.5 | `test_lab_just_above_40_rejected` (40.01) | `calc.py:62` — `lab > 50` | Код буруу: 40.01-ийг зөвшөөрч байна. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
+| Claude Sonnet 5.5 | `test_lab_41_rejected` (41) | `calc.py:62` — `lab > 50` | Код буруу: 41-ийг зөвшөөрч байна. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
+| Claude Sonnet 5.5 | `test_lab_50_rejected` (50) | `calc.py:62` — `lab > 50` | Код буруу: 50-ийг зөвшөөрч байна. | `xfail(strict=True)` хэвээр үлдээж, D1 defect гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
+| Claude Sonnet 5.5 | `test_result_never_exceeds_100_for_any_accepted_input` (10, 50, 10, 10, 30) | `calc.py:62` ба `calc.py:68` — буруу хязгаар зөвшөөрснөөр нийлбэр 110 болж байна | Код буруу: зөвшөөрөгдсөн оролтын нийлбэр 100-аас хэтрэх ёсгүй гэсэн спецификац зөрчигдөнө. | `xfail(strict=True)` хэвээр үлдээж, D1-ийн үр дагавар гэж бүртгэсэн; `calc.py`-г өөрчлөөгүй. |
 
 **Ангиллын тайлбар:** Эдгээр зургаан XFAIL нь AI-ийн буруу тест эсвэл буруу зөвлөгөө биш. Эдгээр нь docstring-ийн 0–40 хязгаарыг шалгаж, `calc.py`-ийн 0–50 шалгалтын алдааг илрүүлсэн зөв хүлээлтүүд юм. AI-ийн буруу санал гэж батлагдсан XFAIL байхгүй.
 
