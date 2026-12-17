@@ -46,14 +46,23 @@ F.CSA313-lab13/
     ├── pytest-pynguin.txt
     ├── pytest-hypothesis.txt
     ├── hypothesis-bug.txt
-    ├── ai-gpt6-run.txt
-    ├── ai-claude-run.txt
+    ├── pytest-ai1-before.txt
+    ├── pytest-ai1-after.txt
+    ├── pytest-ai2-before.txt
+    ├── pytest-ai2-after.txt
     ├── pytest-ai1-before.txt
     ├── pytest-ai1-after.txt
     ├── pytest-ai2-before.txt
     ├── pytest-ai2-after.txt
     ├── full-pytest.txt
-    └── coverage JSON болон хувь тооцоолсон тайлангууд
+    ├── coverage-final.txt
+    ├── coverage-final.json
+    ├── cov-ai1-before.json
+    ├── cov-ai1-after.json
+    ├── cov-ai2-before.json
+    ├── cov-ai2-after.json
+    ├── cov-hypothesis.json
+    └── cov-pynguin.json
 ```
 
 ## Шинэ орчинд ажиллуулах
@@ -68,7 +77,7 @@ py -m venv .venv
 Бүх тестийн багцыг ажиллуулах:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2 tests_ai_gpt6 tests_ai2/test_calc.py -v
+.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2 -v
 ```
 
 Suite бүрийг тусад нь ажиллуулах:
@@ -78,7 +87,7 @@ Suite бүрийг тусад нь ажиллуулах:
 .\.venv\Scripts\python.exe -m pytest tests_hypothesis -v
 .\.venv\Scripts\python.exe -m pytest tests_ai1 -v
 .\.venv\Scripts\python.exe -m pytest tests_ai2 -v
-.\.venv\Scripts\python.exe -m pytest tests_ai_gpt6 -v
+.\.venv\Scripts\python.exe -m pytest tests_ai1/test_calc.py -v -rxX
 .\.venv\Scripts\python.exe -m pytest tests_ai2/test_calc.py -v -rxX
 ```
 
@@ -87,8 +96,14 @@ Coverage тайлан үүсгэх жишээ:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests_pynguin --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-pynguin.json
 .\.venv\Scripts\python.exe -m pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-hypothesis.json
-.\.venv\Scripts\python.exe -m pytest tests_ai_gpt6 --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-gpt6.json
-.\.venv\Scripts\python.exe -m pytest tests_ai2/test_calc.py --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-claude.json
+.\.venv\Scripts\python.exe -m pytest tests_ai1/test_calc.py --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-ai1.json
+.\.venv\Scripts\python.exe -m pytest tests_ai2/test_calc.py --cov=calc --cov-branch --cov-report=term --cov-report=json:results/cov-ai2.json
+
+Бүх дөрвөн suite-ийн нэгдсэн coverage:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2 --cov=calc --cov-branch --cov-report=term --cov-report=json:results/coverage-final.json
+```
 ```
 
 Coverage-ийн одоогийн хадгалсан хэмжилтүүд Python-ийн өөр өөр орчинд хийгдсэн тул шинэ орчинд дахин ажиллуулахад тоон үр дүн бага зэрэг өөр байж болно. Хуучин log-ийг шинэ run-ийн үр дүн мэтээр тайлбарлаж болохгүй.
@@ -132,12 +147,12 @@ Hypothesis нь `total_score`-ийн lab онооны алдааг багасг�
 - Model: GPT-6.
 - Run date: 2026-12-17.
 - Тест: `tests_ai1/test_calc.py`.
-- Prompt/provenance: `prompts/gpt6-run.md`.
-- Pytest log: `results/ai-gpt6-run.txt`.
+- Prompt/provenance: `prompts/ai1.md`.
+- Pytest log: `results/pytest-ai1-after.txt`.
 - Орчин: Python 3.14.3, pytest 8.4.2.
 - Үр дүн: 34 тест цуглуулж, 32 passed, 2 xfailed, 0 failed.
 
-Хоёр XFAIL нь lab-ийн дээд хязгаарын defect-ийг шалгана. `prompts/gpt6-run.md` дахь орчны мэдээлэл нь хадгалсан pytest log-той тааруулсан.
+Хоёр XFAIL нь lab-ийн дээд хязгаарын defect-ийг шалгана. `prompts/ai1.md` дахь орчны мэдээлэл болон ажиллуулах команд нь хадгалсан pytest log-той таарсан.
 
 ### AI 2: Anthropic Claude Sonnet 5.5
 
@@ -145,8 +160,8 @@ Hypothesis нь `total_score`-ийн lab онооны алдааг багасг�
 - Model: Claude Sonnet 5.5.
 - Run date/time: 2026-12-17, ойролцоогоор 10:08 (UTC+08:00); хэрэглэгчийн мэдээлсэн хугацаа.
 - Тест: `tests_ai2/test_calc.py`.
-- Prompt/provenance: `prompts/claude-run.md`.
-- Pytest log: `results/ai-claude-run.txt`.
+- Prompt/provenance: `prompts/ai2.md`.
+- Pytest log: `results/pytest-ai2-after.txt`.
 - Орчин: Python 3.14.3, pytest 8.4.2 (хадгалсан log-оос).
 - Үр дүн: 142 тест цуглуулж, 138 passed, 4 xfailed, 0 failed.
 
@@ -191,12 +206,19 @@ XFAIL нь AI буруу зөвлөгөө өгсөн гэсэн нотолгоо
 
 ## Нэгдсэн туршилтын төлөв
 
-`results/full-pytest.txt` нь GPT-6 болон Claude-ийн шинэ тестүүдийг нэмэхээс өмнөх хуучин нэгдсэн run юм:
+`results/full-pytest.txt` нь дөрвөн suite-ийг хамтад нь ажиллуулсан шинэ нэгдсэн run-ийн бодит үр дүн:
 
-- 91 тест цуглуулсан.
-- 83 passed, 1 skipped, 7 xfailed.
+- 220 тест цуглуулсан.
+- 210 passed, 1 skipped, 9 xfailed.
+- 0 failed.
 
-Энэ log-ийг шинэ бүх suite-ийн эцсийн баталгаажуулалт гэж үзэхгүй. Шинэ бүх багцыг нэг дор шалгахын тулд дээрх **Бүх тестийн багцыг ажиллуулах** командыг ажиллуулж, шинэ output-ийг `results/full-pytest.txt` болгон хадгална. Одоогоор GPT-6 ба Claude-ийн үр дүн тус тусдаа хадгалагдсан; тэдгээрийг хамтад нь ажиллуулсан шинэ log байхгүй.
+`results/coverage-final.txt` болон `results/coverage-final.json` нь мөн дөрвөн suite-ийн нэгдсэн coverage хэмжилт юм:
+
+- Line coverage: 100%.
+- Branch coverage: 100%.
+- `calc.py`: 39 statement, 0 missed; 30 branch, 0 partial.
+
+Эдгээр нь Pynguin, Hypothesis, AI1, AI2 багцуудыг хамтад нь ажиллуулсан үр дүн. GPT-6 болон Claude-ийн тус тусын coverage JSON байхгүй хэвээр тул нэгдсэн 100%-ийг тухайн AI бүрийн дан coverage гэж тайлбарлаж болохгүй.
 
 ## Дүгнэлт
 
