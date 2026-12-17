@@ -54,6 +54,14 @@ py -3.12 -m venv .venv
 
 Шинэ бодит AI run бүрт тухайн AI-д илгээсэн prompt-ийг яг хэвээр, AI бүтээгдэхүүн/provider, model-ийн бүрэн нэр ба хувилбар (харагдахгүй бол `Not exposed`), run огноо/цаг, raw response болон үүсгэсэн тестийн файлыг хамтад нь хадгална. Баталгаагүй хуучин тестүүдийн provenance-ийг нөхөж зохиохгүй. Хоёр өөр AI-ийн шинэ run бүрэн бүртгэгдтэл rubric-ийн хоёр-AI шаардлага `NOT VERIFIED` хэвээр байна.
 
+## Шинэ AI run: ChatGPT GPT-6
+
+2026-12-17-нд ChatGPT GPT-6-аар шинэ тестийн багц үүсгэж, `tests_ai_gpt6/test_spec_contracts.py` файлд хадгалсан. Яг ашигласан даалгавар болон run-ийн provenance: `prompts/gpt6-run.md`; бодит pytest гаралт: `results/ai-gpt6-run.txt`.
+
+Локал шалгалт Python 3.13.5, pytest 9.0.2 орчинд `python -m pytest -q tests_ai_gpt6` командаар ажиллаж `32 passed, 2 xfailed` үр дүн өгсөн. Хоёр XFAIL нь docstring-ийн lab дээд хязгаар 40 гэсэн шаардлага болон хэрэгжүүлэлтийн 50 хүртэл зөвшөөрдөг нөхцөлийн зөрүүг илрүүлж байна. Код өөрчлөгдөөгүй.
+
+Энэ бол ChatGPT GPT-6-аар хийсэн баталгаатай шинэ run. Claude (Anthropic)-ийн run хараахан хийгдээгүй тул хоёр өөр AI-ийн харьцуулалт болон rubric-ийн хоёр-AI шаардлага `NOT VERIFIED` хэвээр. Claude-ийн бодит prompt, model/version, raw response, үүсгэсэн тест, pytest гаралт бүртгэгдсэний дараа л хоёр AI-ийн үр дүнг харьцуулна.
+
 ## Хэсэг A: Pynguin
 
 Pynguin 27 тест үүсгэж ажиллуулав: 26 нь ногоон, 1 нь xfailed.
