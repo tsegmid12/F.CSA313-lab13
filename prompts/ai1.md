@@ -3,7 +3,7 @@
 - Provider/product: OpenAI ChatGPT
 - Model: GPT-6
 - Run date: 2026-12-17
-- Run environment for verification: Python 3.13.5, pytest 9.0.2
+- Run environment for verification: Python 3.14.3, pytest 8.4.2
 - Provenance: generated in this ChatGPT conversation; this record describes this run only.
 
 ## Exact task prompt
@@ -16,8 +16,8 @@ The generated pytest package is stored verbatim as `tests_ai1/test_calc.py`. It 
 
 ## Verification
 
-Command: `python -m pytest -q tests_ai_gpt6`
+Command: `python -m pytest tests_ai1/test_calc.py -v -rxX`
 
 Result: `32 passed, 2 xfailed`
 
-The two XFAIL cases are expected evidence of the existing `calc.py` defect; they do not indicate AI-generated incorrect advice. The Claude run has not been performed or attributed in this record.
+The two XFAIL cases are expected evidence of the existing `calc.py` defect; they do not indicate AI-generated incorrect advice. The separate Claude run is documented in `prompts/ai2.md` and its verification output is saved in `results/pytest-ai2-after.txt`.
