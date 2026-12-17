@@ -63,8 +63,10 @@ The strict expected-failure tests are:
 
 ## Verification
 
-Command recorded in the run:
+Repository-root command to reproduce the saved run:
 `python -m pytest tests_ai_claude/calc.py -v -rxX`
+
+The model's reported short command was `python -m pytest test_calc.py -v -rxX` when run from the test file's directory. The preserved pytest output identifies the repository-relative test path as `tests_ai_claude/calc.py`.
 
 Saved result in `results/ai-claude-run.txt`:
 - 142 tests collected

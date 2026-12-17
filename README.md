@@ -18,11 +18,18 @@
 
 ```text
 F.CSA313-lab13/
+├── .env.example
+├── .gitignore
 ├── calc.py
 ├── requirements.txt
 ├── pyproject.toml
 ├── covpct.py
 ├── README.md
+├── examples/
+│   ├── check_sdk_evidence.py
+│   ├── run_copilot_sdk.py
+│   ├── run_openai_sdk.py
+│   └── sdk_common.py
 ├── prompts/
 │   ├── ai1.md
 │   ├── ai2.md
