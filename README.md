@@ -164,9 +164,10 @@ Claude-ийн дөрвөн XFAIL нь lab-ийн 40 гэсэн дээд хязг
 | Xfailed | 2 | 4 |
 | Failed | 0 | 0 |
 | Илрүүлсэн нийтлэг defect | lab 40/50 зөрүү | lab 40/50 зөрүү |
-| Coverage | Шинэ run-ийн JSON одоогоор хадгалагдаагүй | Шинэ run-ийн JSON одоогоор хадгалагдаагүй |
+| Line coverage (coverage.py `percent_covered`) | 88.4% | 94.2% |
+| Branch coverage | 86.7% (26/30) | 93.3% (28/30) |
 
-Тестийн тоо олон байх нь дангаараа тестийн чанар өндөр гэсэн үг биш. Хоёр багцын assertion-уудыг docstring спецификацитай тулгаж, XFAIL шалтгааныг шалгах хэрэгтэй. GPT-6 болон Claude-ийн coverage JSON одоогоор байхгүй тул тэдгээрийн line/branch coverage-ийг хооронд нь тоогоор харьцуулаагүй.
+Тестийн тоо олон байх нь дангаараа тестийн чанар өндөр гэсэн үг биш. Хоёр багцын assertion-уудыг docstring спецификацитай тулгаж, XFAIL шалтгааныг шалгах хэрэгтэй. Хадгалсан тус тусын coverage JSON-оор GPT-6-ийн line coverage 88.4%, branch coverage 86.7%; Claude Sonnet 5.5-ийн line coverage 94.2%, branch coverage 93.3% байна. Эдгээр тоо нь AI багц бүрийг дангаар нь ажиллуулсан хэмжилт юм.
 
 ## Илэрсэн defect ба тестийн тайлбар
 
@@ -209,7 +210,7 @@ XFAIL тохиолдол бүрийн бүртгэл:
 - Branch coverage: 100%.
 - `calc.py`: 39 statement, 0 missed; 30 branch, 0 partial.
 
-Эдгээр нь Pynguin, Hypothesis, AI1, AI2 багцуудыг хамтад нь ажиллуулсан үр дүн. GPT-6 болон Claude-ийн тус тусын coverage JSON байхгүй хэвээр тул нэгдсэн 100%-ийг тухайн AI бүрийн дан coverage гэж тайлбарлаж болохгүй.
+Эдгээр нь Pynguin, Hypothesis, AI1, AI2 багцуудыг хамтад нь ажиллуулсан үр дүн. AI1 болон AI2-ийн тус тусын coverage хэмжилт `results/cov-ai1-after.json`, `results/cov-ai2-after.json` файлд хадгалагдсан бөгөөд нэгдсэн 100%-ийг тухайн AI бүрийн дан coverage гэж тайлбарлаж болохгүй.
 
 ## Аргуудын харьцуулсан дүгнэлт
 
