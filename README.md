@@ -48,25 +48,11 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe covpct.py results/cov-ai2-after.json
 ```
 
-## Хоёр SDK-г бодитоор ажиллуулах
+## AI тестийн багцын нотолгооны төлөв
 
-`examples/run_copilot_sdk.py` нь `microsoft-copilot-sdk`, `examples/run_openai_sdk.py` нь `openai` package ашиглана. Хоёулаа `prompts/sdk_comparison.md`-ийн ижил prompt болон ижил эх код/тестийн контекстийг ашиглана. `.env.example` нь зөвхөн placeholder; скриптүүд `.env` файлыг уншихгүй, process environment variables-ээс credential болон model-ийг авна.
+Одоогоор `tests_ai1/` болон `tests_ai2/` доторх тестүүдийн эх үүсвэрийг батлах raw AI response, provider-ийн run log, эсвэл SDK capture хадгалагдаагүй. Иймээс эдгээрийг хоёр өөр AI бодитоор үүсгэсэн гэж тайлагнах боломжгүй. `prompts/ai1.md` болон `prompts/ai2.md` нь өмнөх туршилтын retrospective тэмдэглэл бөгөөд яг тухайн үед илгээсэн prompt, provider, model, огнооны баталгаатай transcript биш. Тэдгээрт бичсэн tool/model attribution-ийг нотолгоо гэж үзэхгүй.
 
-Өөрийн credential-ийг нууц хадгалалтаар тохируулж, доорх хувьсагчдыг process environment-д тавина:
-
-- `OPENAI_API_KEY`, `OPENAI_MODEL` (жишээ model: `gpt-4.1`)
-- `COPILOT_MODEL` (Copilot эрхтэй, CLI-д нэвтэрсэн хэрэглэгчийн model; жишээ model: `gpt-5`)
-
-Copilot CLI-г суулгаж, GitHub Copilot эрхтэй хэрэглэгчээр нэвтэрсэн байх шаардлагатай. Script нь SDK-ийн default logged-in user authentication ашиглана. `COPILOT_GITHUB_TOKEN` хувьсагч шаардлагагүй.
-
-Дараа нь:
-
-```powershell
-.\.venv\Scripts\python.exe examples\run_openai_sdk.py
-.\.venv\Scripts\python.exe examples\run_copilot_sdk.py
-```
-
-Амжилттай хариу авсан run бүр SDK/package, package version, model, бүтэн prompt, prompt SHA-256, хариу, UTC цагтай тусдаа `results/sdk-run-*.json` файл үүсгэнэ. Хоёр run дууссаны дараа `python examples/check_sdk_evidence.py` ажиллуулж package болон ижил prompt hash-ийг шалгана. Эдгээр response файл credential агуулахгүй боловч prompt-д эх код орсон тул `.gitignore`-д оруулсан; шалгаж баталгаажуулсны дараа шаардлагатайг нь зориуд `git add -f` ашиглан version control-д нэмнэ. Copilot SDK runtime эхний хэрэглээнд татагдаж болно. Хоёр JSON файлыг үүсгэсний дараа ижил prompt ашигласан эсэхийг SHA-256-аар шалгаж, хоёр package-ийн бодит хэрэглээг нотлохын тулд JSON файлуудыг commit хийнэ. Энэ засвар нь ажиллуулах боломжтой capture workflow нэмсэн болохоос энэ commit өөрөө SDK call амжилттай болсон гэсэн нотолгоо биш.
+Шинэ бодит AI run бүрт тухайн AI-д илгээсэн prompt-ийг яг хэвээр, AI бүтээгдэхүүн/provider, model-ийн бүрэн нэр ба хувилбар (харагдахгүй бол `Not exposed`), run огноо/цаг, raw response болон үүсгэсэн тестийн файлыг хамтад нь хадгална. Баталгаагүй хуучин тестүүдийн provenance-ийг нөхөж зохиохгүй. Хоёр өөр AI-ийн шинэ run бүрэн бүртгэгдтэл rubric-ийн хоёр-AI шаардлага `NOT VERIFIED` хэвээр байна.
 
 ## Хэсэг A: Pynguin
 
@@ -91,12 +77,14 @@ Float, integer, list, boolean төрлүүд ашигласан; `@example`-ээ
 
 `tests_ai1/` болон `tests_ai2/` нь хадгалагдсан тестийн багцууд; `prompts/ai1.md`, `prompts/ai2.md` нь баталгаажсан transcript биш retrospective prompt record. Тестийн assertion-уудыг `calc.py`-ийн docstring specification-тай бие даан тулгасан; лабораторийн хил шалгалт нь санаатай bug-ийг илрүүлэх ёстой тул strict xfail хэвээр. Raw assistant response болон бодит SDK call-ийн үр дүн байхгүй тул өмнөх тестийг аль package/model үүсгэсэн гэдгийг одоогоор бие даан батлах боломжгүй. AI1-ийн prompt record Copilot SDK гэж тэмдэглэдэг; AI2-ийн record OpenAI Python SDK гэж тэмдэглэсэн ч өмнөх хувилбартаа Copilot run гэж зөрүүтэй тэмдэглэсэн. Иймээс аль аль package-ийн бодит хэрэглээ болон хоёр package-ийн шаардлагын биелэлтийг PASS гэж зарлаагүй.
 
-| Тохиолдол | Ангилал | Баримт ба шалгалт |
-|---|---|---|
-| `lab=41` болон `lab=50` | Кодын бодит алдаа | Спецификаци `lab`-ийг 0-40 гэж заадаг боловч `calc.py` 50 хүртэл хүлээн авдаг. Hypothesis-ийн багасгасан жишээ `att=0.0, lab=41.0, quiz1=0.0, quiz2=0.0, exam=0.0`; AI test files-ийн ижил хил шалгалтууд strict xfail хэвээр үлдсэн. |
-| AI-аас ирсэн буруу санал | Нотолгоо дутуу | Өмнөх raw assistant response алга. Lab-ийн алдааг илрүүлсэн тест нь implementation-ийн зөрчлийн нотолгоо болохоос AI буруу санал гаргасны нотолгоо биш. |
+| Тест | Алдааны мөр | AI буруу юу, код буруу юу? | Авсан арга хэмжээ |
+|---|---:|---|---|
+| AI1 `test_total_score_lab_boundary[41-True]` | `calc.py:56` — `lab > 50` шалгалт | Код буруу: спецификаци 40 хүртэл зөвшөөрөх ёстой, харин хэрэгжүүлэлт 50 хүртэл зөвшөөрч байна. Тестийн AI гарал үүсэл баталгаагүй. | `xfail(strict=True)` болгож, defect-ийг regression шалгалтаар ил тод тэмдэглэсэн; implementation-ийг өөрчлөөгүй. |
+| AI1 `test_total_score_lab_boundary[50-True]` | `calc.py:56` — `lab > 50` шалгалт | Код буруу: 50 нь спецификацийн 40 дээд хязгаараас давсан ч код хүлээн авна. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; зөвшөөрөгдөх хязгаарын зөрчлийг тэмдэглэсэн. |
+| AI2 `test_total_score_all_field_boundaries[lab-41]` | `calc.py:56` — `lab > 50` шалгалт | Код буруу: lab=41 нь спецификацийн дагуу ValueError өгөх ёстой. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; бүх онооны талбарын boundary тестэд оруулсан. |
+| AI2 `test_total_score_all_field_boundaries[lab-50]` | `calc.py:56` — `lab > 50` шалгалт | Код буруу: lab=50 нь зөвшөөрөгдөх 0-40 мужийн гадна. AI attribution баталгаагүй. | `xfail(strict=True)` хэвээр; field-by-field шалгалтаар баримтжуулсан. |
 
-Бодит AI алдааг батлахын тулд хоёр SDK script-ийг credential-тэй орчинд ажиллуулж, үүссэн JSON-оос package/model болон буруу саналыг яг эшилнэ; уг саналыг спецификацитай тулгаж, focused тестээр нотолж, тестийн үр дүн ба зөв шалгах арга/засварыг тэмдэглэнэ. Тэр баримт үүсэхээс өмнө AI-ийн алдааны жишээ эсвэл SDK хэрэглээг хийсвэрээр тайлагнахгүй.
+Эдгээр улаан (XFAIL) шалгалт нь AI буруу зөвлөгөө өгснийг нотлохгүй. Эдгээр нь `calc.py`-ийн хэрэгжүүлэлт docstring спецификацитай зөрж байгааг нотолно. AI-ийн буруу санал гэж бүртгэхийн тулд тухайн шинэ AI run-ийн raw response доторх яг буруу мөрийг эшилж, түүнд харгалзах тест болон бодит pytest үр дүнг холбох шаардлагатай.
 
 Хамрах хүрээний хүснэгтэд JSON-ийн `percent_statements_covered` болон `percent_branches_covered` талбаруудыг ашиглав; эдгээр нь `covpct.py`-ийн `covered_lines / num_statements` болон `covered_branches / num_branches` тооцоотой таарна. AI1 ба AI2-ийн өмнөх/дараах утгууд:
 
@@ -129,12 +117,7 @@ Coverage-ийн утгуудыг тухайн аргын `results/cov-*.json` ф
 5. AI1 ба AI2 тестийн багцуудыг спецификацитай бие даан тулгасан боловч тэдгээрийн үүсгэгч package/model-ийг raw response байхгүйгээс баталж чадахгүй.
 6. AI1-ийн coverage 38.5%/23.3%-аас 89.7%/86.7%, AI2-ийн coverage 84.6%/83.3%-аас 94.9%/93.3% болсон.
 7. Lab-ийн алдаа нь кодын бодит defect бөгөөд үүнийг AI-аас гарсан буруу санал гэж үзэх нотолгоо одоогоор алга.
-8. Хоёр SDK-д зориулсан ижил prompt-оор response JSON хадгалах script нэмсэн ч энэ орчинд credentials байгаагүй тул API дуудлага хийгдээгүй.
-9. Rubric-ийн хоёр package болон AI-ийн бодит алдааны шаардлагыг дуусгахад хэрэглэгч хоёр script-ийг эрхтэй credential-тэй орчинд ажиллуулж, жинхэнэ response-уудыг шинжлэх шаардлагатай.
+8. Pynguin нь уламжлалт генераторын аргаар executable test case үүсгэдэг; Hypothesis нь property болон strategy-д тулгуурлан олон оролт үүсгэж, зөрчлийг багасгасан counterexample болгон харуулдаг. Энэ лабораторид Hypothesis lab=41 зөрчлийг илрүүлсэн.
+9. AI-гаар үүсгэсэн тестийн багцууд coverage болон decision/boundary шалгалтаар нэмэлт үнэ цэн өгсөн боловч хадгалагдсан provenance байхгүй тул хоёр өөр AI ашигласан, эсвэл AI буруу зөвлөгөө өгсөн гэж дүгнэх боломжгүй. Иймд аргуудын бодит ялгаа нь тест үүсгэх стратеги, илрүүлсэн зөрчил, хамрах хүрээ; AI-ийн нэр/загварын харьцуулалт биш.
 
 
-### AI SDK-ийн бодит хэрэглээг шалгах
-
-Хоёр script-ийг ажиллуулсны дараа амжилттай response JSON-ууд үүссэн эсэхийг шалгана. Хоёр JSON файлд бодит хариу, SDK/package нэр, model, хувилбар, timestamp, ижил prompt hash байх ёстой. Энэ нь package ашигласныг нотлоно; AI буруу санал гаргасныг дангаараа нотлохгүй.
-
-Бодит AI буруу саналын нотолгоо бүрдүүлэхдээ response JSON-оос AI-ийн яг хэлсэн буруу зөвлөмжийг сонгож, `results/ai-mistake-review.md`-д үгчлэн хуулна. Дараа нь docstring specification болон тухайн зөвлөмжийг няцаах тестийг заана. Хэрэв хоёр response-д буруу санал байхгүй бол энэ шаардлагыг FAIL хэвээр үлдээнэ; зориудаар зохиомол санал нэмэхгүй.
